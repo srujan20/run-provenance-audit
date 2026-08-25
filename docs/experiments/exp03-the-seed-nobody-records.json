@@ -1,0 +1,133 @@
+{
+  "agreed_as_written": {
+    "floor": 0.3333333333333333,
+    "high": 0.7923403991979523,
+    "low": 0.06149194472039615,
+    "measured_zero": false,
+    "successes": 1,
+    "trials": 3,
+    "value": 0.3333333333333333
+  },
+  "agreed_sorted": {
+    "floor": 0.3333333333333333,
+    "high": 1.0,
+    "low": 0.43850296824495455,
+    "measured_zero": false,
+    "successes": 3,
+    "trials": 3,
+    "value": 1.0
+  },
+  "as_written": {
+    "digests": [
+      "99ac7e202594c670ee9a9243ff69d46f81162b82943aa12596ca2012aa305d23",
+      "dc3cd01d4c2e870d3595b20faf5aad029c983a8719d586600a2982847cd3aa72",
+      "a2a7b10c9e0e1d18681fe3ae5fcee64c1d49844b45aab18873a187c6a22a3278"
+    ],
+    "distinct_digests": 3,
+    "distinct_orders": 3,
+    "distinct_rounded": 3,
+    "loss_spread": 4.741742443137298e-09,
+    "losses": [
+      0.5610446595277685,
+      0.5610446642695109,
+      0.5610446622953889
+    ],
+    "max_relative_coefficient_gap": 2.829175421864994e-06,
+    "orders": [
+      [
+        "errors",
+        "sessions",
+        "recency",
+        "support_tickets",
+        "tenure",
+        "frequency",
+        "referrals",
+        "monetary"
+      ],
+      [
+        "frequency",
+        "sessions",
+        "tenure",
+        "support_tickets",
+        "monetary",
+        "referrals",
+        "recency",
+        "errors"
+      ],
+      [
+        "errors",
+        "referrals",
+        "tenure",
+        "recency",
+        "sessions",
+        "frequency",
+        "monetary",
+        "support_tickets"
+      ]
+    ]
+  },
+  "coefficient_gap_as_written": 2.829175421864994e-06,
+  "coefficient_gap_sorted": 0.0,
+  "distinct_models_as_written": 3,
+  "distinct_models_sorted": 1,
+  "distinct_orders_as_written": 3,
+  "distinct_orders_sorted": 1,
+  "features": 8,
+  "hash_seeds": [
+    "0",
+    "1",
+    "2"
+  ],
+  "loss_spread_as_written": 4.741742443137298e-09,
+  "rows": 4000,
+  "sorted": {
+    "digests": [
+      "a6baf1e6069785e426607c09e5cb3e00cc4bb67a85d99d125ed5c6a05b090000",
+      "a6baf1e6069785e426607c09e5cb3e00cc4bb67a85d99d125ed5c6a05b090000",
+      "a6baf1e6069785e426607c09e5cb3e00cc4bb67a85d99d125ed5c6a05b090000"
+    ],
+    "distinct_digests": 1,
+    "distinct_orders": 1,
+    "distinct_rounded": 1,
+    "loss_spread": 0.0,
+    "losses": [
+      0.5610446590415047,
+      0.5610446590415047,
+      0.5610446590415047
+    ],
+    "max_relative_coefficient_gap": 0.0,
+    "orders": [
+      [
+        "errors",
+        "frequency",
+        "monetary",
+        "recency",
+        "referrals",
+        "sessions",
+        "support_tickets",
+        "tenure"
+      ],
+      [
+        "errors",
+        "frequency",
+        "monetary",
+        "recency",
+        "referrals",
+        "sessions",
+        "support_tickets",
+        "tenure"
+      ],
+      [
+        "errors",
+        "frequency",
+        "monetary",
+        "recency",
+        "referrals",
+        "sessions",
+        "support_tickets",
+        "tenure"
+      ]
+    ]
+  },
+  "the_fix": "sort the feature set before selecting columns"
+}

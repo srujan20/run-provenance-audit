@@ -1,0 +1,338 @@
+{
+  "classes": [
+    {
+      "description": "one cell of the training data changed under the same path",
+      "kind": "data_cell",
+      "moved_bytes": {
+        "floor": 0.2,
+        "high": 1.0,
+        "low": 0.5655175352168251,
+        "measured_zero": false,
+        "successes": 5,
+        "trials": 5,
+        "value": 1.0
+      },
+      "moved_rounded": {
+        "floor": 0.2,
+        "high": 1.0,
+        "low": 0.5655175352168251,
+        "measured_zero": false,
+        "successes": 5,
+        "trials": 5,
+        "value": 1.0
+      },
+      "relative_distance": {
+        "max": 0.000850203080258477,
+        "mean": 0.0005186663826116762,
+        "median": 0.0005239745539578267,
+        "min": 0.00017669847749877558,
+        "n": 5,
+        "p95": 0.0008148170093369636
+      },
+      "stand_in": false
+    },
+    {
+      "description": "the same rows delivered in a different order",
+      "kind": "data_row_order",
+      "moved_bytes": {
+        "floor": 0.2,
+        "high": 1.0,
+        "low": 0.5655175352168251,
+        "measured_zero": false,
+        "successes": 5,
+        "trials": 5,
+        "value": 1.0
+      },
+      "moved_rounded": {
+        "floor": 0.2,
+        "high": 1.0,
+        "low": 0.5655175352168251,
+        "measured_zero": false,
+        "successes": 5,
+        "trials": 5,
+        "value": 1.0
+      },
+      "relative_distance": {
+        "max": 0.027938927815847055,
+        "mean": 0.022382814031643748,
+        "median": 0.023039889794964855,
+        "min": 0.01677681528403921,
+        "n": 5,
+        "p95": 0.027651989072003898
+      },
+      "stand_in": false
+    },
+    {
+      "description": "the caller passed a different learning rate",
+      "kind": "config_declared",
+      "moved_bytes": {
+        "floor": 0.2,
+        "high": 1.0,
+        "low": 0.5655175352168251,
+        "measured_zero": false,
+        "successes": 5,
+        "trials": 5,
+        "value": 1.0
+      },
+      "moved_rounded": {
+        "floor": 0.2,
+        "high": 1.0,
+        "low": 0.5655175352168251,
+        "measured_zero": false,
+        "successes": 5,
+        "trials": 5,
+        "value": 1.0
+      },
+      "relative_distance": {
+        "max": 0.006269017412488658,
+        "mean": 0.00549399336779562,
+        "median": 0.006166999651754289,
+        "min": 0.0035365710740772075,
+        "n": 5,
+        "p95": 0.006258789707432393
+      },
+      "stand_in": false
+    },
+    {
+      "description": "a default in the code changed, and the caller passed nothing",
+      "kind": "config_default",
+      "moved_bytes": {
+        "floor": 0.2,
+        "high": 1.0,
+        "low": 0.5655175352168251,
+        "measured_zero": false,
+        "successes": 5,
+        "trials": 5,
+        "value": 1.0
+      },
+      "moved_rounded": {
+        "floor": 0.2,
+        "high": 1.0,
+        "low": 0.5655175352168251,
+        "measured_zero": false,
+        "successes": 5,
+        "trials": 5,
+        "value": 1.0
+      },
+      "relative_distance": {
+        "max": 0.025061643153912027,
+        "mean": 0.021310956076851212,
+        "median": 0.021306652019761795,
+        "min": 0.015227487108781817,
+        "n": 5,
+        "p95": 0.02484181353013627
+      },
+      "stand_in": false
+    },
+    {
+      "description": "the training image set an environment variable",
+      "kind": "env_batch_size",
+      "moved_bytes": {
+        "floor": 0.2,
+        "high": 1.0,
+        "low": 0.5655175352168251,
+        "measured_zero": false,
+        "successes": 5,
+        "trials": 5,
+        "value": 1.0
+      },
+      "moved_rounded": {
+        "floor": 0.2,
+        "high": 1.0,
+        "low": 0.5655175352168251,
+        "measured_zero": false,
+        "successes": 5,
+        "trials": 5,
+        "value": 1.0
+      },
+      "relative_distance": {
+        "max": 0.025773431629582098,
+        "mean": 0.02133037972430336,
+        "median": 0.024990319952194123,
+        "min": 0.014872865149963964,
+        "n": 5,
+        "p95": 0.025644766166702564
+      },
+      "stand_in": false
+    },
+    {
+      "description": "a different reduction order, standing in for a thread count",
+      "kind": "reduction_chunk",
+      "moved_bytes": {
+        "floor": 0.2,
+        "high": 1.0,
+        "low": 0.5655175352168251,
+        "measured_zero": false,
+        "successes": 5,
+        "trials": 5,
+        "value": 1.0
+      },
+      "moved_rounded": {
+        "floor": 0.2,
+        "high": 0.43448246478317476,
+        "low": 0.0,
+        "measured_zero": true,
+        "successes": 0,
+        "trials": 5,
+        "value": 0.0
+      },
+      "relative_distance": {
+        "max": 1.7188413311072577e-16,
+        "mean": 1.208733356762843e-16,
+        "median": 1.0649247244100958e-16,
+        "min": 9.788171809839693e-17,
+        "n": 5,
+        "p95": 1.6307766273575981e-16
+      },
+      "stand_in": true
+    },
+    {
+      "description": "a different kernel, standing in for a library minor bump",
+      "kind": "kernel_version",
+      "moved_bytes": {
+        "floor": 0.2,
+        "high": 1.0,
+        "low": 0.5655175352168251,
+        "measured_zero": false,
+        "successes": 5,
+        "trials": 5,
+        "value": 1.0
+      },
+      "moved_rounded": {
+        "floor": 0.2,
+        "high": 0.43448246478317476,
+        "low": 0.0,
+        "measured_zero": true,
+        "successes": 0,
+        "trials": 5,
+        "value": 0.0
+      },
+      "relative_distance": {
+        "max": 1.4008613025572864e-16,
+        "mean": 1.0523083674328967e-16,
+        "median": 1.0649247244100958e-16,
+        "min": 8.024564814925224e-17,
+        "n": 5,
+        "p95": 1.3381071837552116e-16
+      },
+      "stand_in": true
+    },
+    {
+      "description": "a comment added to a module the run imports",
+      "kind": "code_comment",
+      "moved_bytes": {
+        "floor": 0.2,
+        "high": 0.43448246478317476,
+        "low": 0.0,
+        "measured_zero": true,
+        "successes": 0,
+        "trials": 5,
+        "value": 0.0
+      },
+      "moved_rounded": {
+        "floor": 0.2,
+        "high": 0.43448246478317476,
+        "low": 0.0,
+        "measured_zero": true,
+        "successes": 0,
+        "trials": 5,
+        "value": 0.0
+      },
+      "relative_distance": {
+        "max": 0.0,
+        "mean": 0.0,
+        "median": 0.0,
+        "min": 0.0,
+        "n": 5,
+        "p95": 0.0
+      },
+      "stand_in": false
+    },
+    {
+      "description": "a file the run never imports was edited",
+      "kind": "unrelated_file",
+      "moved_bytes": {
+        "floor": 0.2,
+        "high": 0.43448246478317476,
+        "low": 0.0,
+        "measured_zero": true,
+        "successes": 0,
+        "trials": 5,
+        "value": 0.0
+      },
+      "moved_rounded": {
+        "floor": 0.2,
+        "high": 0.43448246478317476,
+        "low": 0.0,
+        "measured_zero": true,
+        "successes": 0,
+        "trials": 5,
+        "value": 0.0
+      },
+      "relative_distance": {
+        "max": 0.0,
+        "mean": 0.0,
+        "median": 0.0,
+        "min": 0.0,
+        "n": 5,
+        "p95": 0.0
+      },
+      "stand_in": false
+    },
+    {
+      "description": "a parameter that is logged and read by nothing was changed",
+      "kind": "unused_param",
+      "moved_bytes": {
+        "floor": 0.2,
+        "high": 0.43448246478317476,
+        "low": 0.0,
+        "measured_zero": true,
+        "successes": 0,
+        "trials": 5,
+        "value": 0.0
+      },
+      "moved_rounded": {
+        "floor": 0.2,
+        "high": 0.43448246478317476,
+        "low": 0.0,
+        "measured_zero": true,
+        "successes": 0,
+        "trials": 5,
+        "value": 0.0
+      },
+      "relative_distance": {
+        "max": 0.0,
+        "mean": 0.0,
+        "median": 0.0,
+        "min": 0.0,
+        "n": 5,
+        "p95": 0.0
+      },
+      "stand_in": false
+    }
+  ],
+  "classes_that_move_nothing": 3,
+  "classes_that_move_the_model": 7,
+  "largest_stand_in_distance": 1.7188413311072577e-16,
+  "replay_distinct_models": {
+    "max": 1.0,
+    "mean": 1.0,
+    "median": 1.0,
+    "min": 1.0,
+    "n": 5,
+    "p95": 1.0
+  },
+  "replications": 8,
+  "rows_per_corpus": 4000,
+  "seeds": 5,
+  "significant_digits": 9,
+  "smallest_real_distance": 0.000850203080258477,
+  "unseeded_distinct_models": {
+    "max": 8.0,
+    "mean": 8.0,
+    "median": 8.0,
+    "min": 8.0,
+    "n": 5,
+    "p95": 8.0
+  }
+}

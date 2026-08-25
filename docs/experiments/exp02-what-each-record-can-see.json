@@ -1,0 +1,213 @@
+{
+  "caught_of_moved": {
+    "basic": {
+      "floor": 0.125,
+      "high": 0.4708881822128535,
+      "low": 0.02241749145005667,
+      "measured_zero": false,
+      "successes": 1,
+      "trials": 8,
+      "value": 0.125
+    },
+    "closure": {
+      "floor": 0.125,
+      "high": 1.0,
+      "low": 0.6755924351161198,
+      "measured_zero": false,
+      "successes": 8,
+      "trials": 8,
+      "value": 1.0
+    },
+    "content": {
+      "floor": 0.125,
+      "high": 0.6942576053973728,
+      "low": 0.13684428582359737,
+      "measured_zero": false,
+      "successes": 3,
+      "trials": 8,
+      "value": 0.375
+    }
+  },
+  "cells_per_seed": {
+    "basic": {
+      "caught": 1,
+      "quiet": 0,
+      "silent": 7,
+      "spurious": 3
+    },
+    "closure": {
+      "caught": 8,
+      "quiet": 2,
+      "silent": 0,
+      "spurious": 1
+    },
+    "content": {
+      "caught": 3,
+      "quiet": 0,
+      "silent": 5,
+      "spurious": 3
+    }
+  },
+  "cells_total": {
+    "basic": {
+      "caught": 4,
+      "quiet": 0,
+      "silent": 28,
+      "spurious": 12
+    },
+    "closure": {
+      "caught": 32,
+      "quiet": 8,
+      "silent": 0,
+      "spurious": 4
+    },
+    "content": {
+      "caught": 12,
+      "quiet": 0,
+      "silent": 20,
+      "spurious": 12
+    }
+  },
+  "classes": 11,
+  "classes_that_moved_the_model": 8,
+  "identical_across_corpora": true,
+  "per_class": {
+    "code_comment": {
+      "basic": "spurious",
+      "closure": "quiet",
+      "content": "spurious"
+    },
+    "config_declared": {
+      "basic": "caught",
+      "closure": "caught",
+      "content": "caught"
+    },
+    "config_default": {
+      "basic": "silent",
+      "closure": "caught",
+      "content": "silent"
+    },
+    "data_cell": {
+      "basic": "silent",
+      "closure": "caught",
+      "content": "caught"
+    },
+    "data_row_order": {
+      "basic": "silent",
+      "closure": "caught",
+      "content": "caught"
+    },
+    "env_batch_size": {
+      "basic": "silent",
+      "closure": "caught",
+      "content": "silent"
+    },
+    "hash_seed": {
+      "basic": "silent",
+      "closure": "caught",
+      "content": "silent"
+    },
+    "kernel_version": {
+      "basic": "silent",
+      "closure": "caught",
+      "content": "silent"
+    },
+    "reduction_chunk": {
+      "basic": "silent",
+      "closure": "caught",
+      "content": "silent"
+    },
+    "unrelated_file": {
+      "basic": "spurious",
+      "closure": "quiet",
+      "content": "spurious"
+    },
+    "unused_param": {
+      "basic": "spurious",
+      "closure": "spurious",
+      "content": "spurious"
+    }
+  },
+  "seeds": 4,
+  "silent_of_moved": {
+    "basic": {
+      "floor": 0.125,
+      "high": 0.9775825085499433,
+      "low": 0.5291118177871464,
+      "measured_zero": false,
+      "successes": 7,
+      "trials": 8,
+      "value": 0.875
+    },
+    "closure": {
+      "floor": 0.125,
+      "high": 0.32440756488388023,
+      "low": 0.0,
+      "measured_zero": true,
+      "successes": 0,
+      "trials": 8,
+      "value": 0.0
+    },
+    "content": {
+      "floor": 0.125,
+      "high": 0.8631557141764027,
+      "low": 0.3057423946026273,
+      "measured_zero": false,
+      "successes": 5,
+      "trials": 8,
+      "value": 0.625
+    }
+  },
+  "spurious_of_still": {
+    "basic": {
+      "floor": 0.3333333333333333,
+      "high": 1.0,
+      "low": 0.43850296824495455,
+      "measured_zero": false,
+      "successes": 3,
+      "trials": 3,
+      "value": 1.0
+    },
+    "closure": {
+      "floor": 0.3333333333333333,
+      "high": 0.7923403991979523,
+      "low": 0.06149194472039615,
+      "measured_zero": false,
+      "successes": 1,
+      "trials": 3,
+      "value": 0.3333333333333333
+    },
+    "content": {
+      "floor": 0.3333333333333333,
+      "high": 1.0,
+      "low": 0.43850296824495455,
+      "measured_zero": false,
+      "successes": 3,
+      "trials": 3,
+      "value": 1.0
+    }
+  },
+  "unseeded_record_identical": {
+    "floor": 0.25,
+    "high": 1.0,
+    "low": 0.5101091635454027,
+    "measured_zero": false,
+    "successes": 4,
+    "trials": 4,
+    "value": 1.0
+  },
+  "unseeded_verdicts": {
+    "not-determinable": 4
+  },
+  "verdicts": {
+    "basic": {
+      "silently-divergent": 4
+    },
+    "closure": {
+      "provenance-complete": 4
+    },
+    "content": {
+      "silently-divergent": 4
+    }
+  }
+}

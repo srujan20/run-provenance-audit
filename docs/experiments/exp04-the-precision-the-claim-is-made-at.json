@@ -1,0 +1,296 @@
+{
+  "bytes": {
+    "cells": {
+      "basic": {
+        "caught": 1,
+        "quiet": 0,
+        "silent": 7,
+        "spurious": 3
+      },
+      "closure": {
+        "caught": 8,
+        "quiet": 2,
+        "silent": 0,
+        "spurious": 1
+      },
+      "content": {
+        "caught": 3,
+        "quiet": 0,
+        "silent": 5,
+        "spurious": 3
+      }
+    },
+    "claim": "bytes",
+    "classes_that_moved": 8,
+    "moved": [
+      "data_cell",
+      "data_row_order",
+      "config_declared",
+      "config_default",
+      "env_batch_size",
+      "hash_seed",
+      "reduction_chunk",
+      "kernel_version"
+    ],
+    "significant_digits": null,
+    "verdict_basic": "silently-divergent"
+  },
+  "classes_hidden_below_nine_figures": [
+    "kernel_version",
+    "reduction_chunk"
+  ],
+  "classes_that_move_at_three_figures": 6,
+  "classes_that_move_by_bytes": 8,
+  "coarsest_precision_that_sees_every_class": null,
+  "digits_swept": [
+    2,
+    3,
+    4,
+    6,
+    9,
+    12,
+    15
+  ],
+  "rows": [
+    {
+      "cells": {
+        "basic": {
+          "caught": 1,
+          "quiet": 3,
+          "silent": 4,
+          "spurious": 3
+        },
+        "closure": {
+          "caught": 5,
+          "quiet": 2,
+          "silent": 0,
+          "spurious": 4
+        },
+        "content": {
+          "caught": 2,
+          "quiet": 2,
+          "silent": 3,
+          "spurious": 4
+        }
+      },
+      "claim": "rounded",
+      "classes_that_moved": 5,
+      "moved": [
+        "data_row_order",
+        "config_declared",
+        "config_default",
+        "env_batch_size",
+        "hash_seed"
+      ],
+      "significant_digits": 2,
+      "verdict_basic": "silently-divergent"
+    },
+    {
+      "cells": {
+        "basic": {
+          "caught": 1,
+          "quiet": 2,
+          "silent": 5,
+          "spurious": 3
+        },
+        "closure": {
+          "caught": 6,
+          "quiet": 2,
+          "silent": 0,
+          "spurious": 3
+        },
+        "content": {
+          "caught": 3,
+          "quiet": 2,
+          "silent": 3,
+          "spurious": 3
+        }
+      },
+      "claim": "rounded",
+      "classes_that_moved": 6,
+      "moved": [
+        "data_cell",
+        "data_row_order",
+        "config_declared",
+        "config_default",
+        "env_batch_size",
+        "hash_seed"
+      ],
+      "significant_digits": 3,
+      "verdict_basic": "silently-divergent"
+    },
+    {
+      "cells": {
+        "basic": {
+          "caught": 1,
+          "quiet": 2,
+          "silent": 5,
+          "spurious": 3
+        },
+        "closure": {
+          "caught": 6,
+          "quiet": 2,
+          "silent": 0,
+          "spurious": 3
+        },
+        "content": {
+          "caught": 3,
+          "quiet": 2,
+          "silent": 3,
+          "spurious": 3
+        }
+      },
+      "claim": "rounded",
+      "classes_that_moved": 6,
+      "moved": [
+        "data_cell",
+        "data_row_order",
+        "config_declared",
+        "config_default",
+        "env_batch_size",
+        "hash_seed"
+      ],
+      "significant_digits": 4,
+      "verdict_basic": "silently-divergent"
+    },
+    {
+      "cells": {
+        "basic": {
+          "caught": 1,
+          "quiet": 2,
+          "silent": 5,
+          "spurious": 3
+        },
+        "closure": {
+          "caught": 6,
+          "quiet": 2,
+          "silent": 0,
+          "spurious": 3
+        },
+        "content": {
+          "caught": 3,
+          "quiet": 2,
+          "silent": 3,
+          "spurious": 3
+        }
+      },
+      "claim": "rounded",
+      "classes_that_moved": 6,
+      "moved": [
+        "data_cell",
+        "data_row_order",
+        "config_declared",
+        "config_default",
+        "env_batch_size",
+        "hash_seed"
+      ],
+      "significant_digits": 6,
+      "verdict_basic": "silently-divergent"
+    },
+    {
+      "cells": {
+        "basic": {
+          "caught": 1,
+          "quiet": 2,
+          "silent": 5,
+          "spurious": 3
+        },
+        "closure": {
+          "caught": 6,
+          "quiet": 2,
+          "silent": 0,
+          "spurious": 3
+        },
+        "content": {
+          "caught": 3,
+          "quiet": 2,
+          "silent": 3,
+          "spurious": 3
+        }
+      },
+      "claim": "rounded",
+      "classes_that_moved": 6,
+      "moved": [
+        "data_cell",
+        "data_row_order",
+        "config_declared",
+        "config_default",
+        "env_batch_size",
+        "hash_seed"
+      ],
+      "significant_digits": 9,
+      "verdict_basic": "silently-divergent"
+    },
+    {
+      "cells": {
+        "basic": {
+          "caught": 1,
+          "quiet": 2,
+          "silent": 5,
+          "spurious": 3
+        },
+        "closure": {
+          "caught": 6,
+          "quiet": 2,
+          "silent": 0,
+          "spurious": 3
+        },
+        "content": {
+          "caught": 3,
+          "quiet": 2,
+          "silent": 3,
+          "spurious": 3
+        }
+      },
+      "claim": "rounded",
+      "classes_that_moved": 6,
+      "moved": [
+        "data_cell",
+        "data_row_order",
+        "config_declared",
+        "config_default",
+        "env_batch_size",
+        "hash_seed"
+      ],
+      "significant_digits": 12,
+      "verdict_basic": "silently-divergent"
+    },
+    {
+      "cells": {
+        "basic": {
+          "caught": 1,
+          "quiet": 1,
+          "silent": 6,
+          "spurious": 3
+        },
+        "closure": {
+          "caught": 7,
+          "quiet": 2,
+          "silent": 0,
+          "spurious": 2
+        },
+        "content": {
+          "caught": 3,
+          "quiet": 1,
+          "silent": 4,
+          "spurious": 3
+        }
+      },
+      "claim": "rounded",
+      "classes_that_moved": 7,
+      "moved": [
+        "data_cell",
+        "data_row_order",
+        "config_declared",
+        "config_default",
+        "env_batch_size",
+        "hash_seed",
+        "kernel_version"
+      ],
+      "significant_digits": 15,
+      "verdict_basic": "silently-divergent"
+    }
+  ],
+  "silent_at_three_figures": 5,
+  "silent_by_bytes": 7
+}

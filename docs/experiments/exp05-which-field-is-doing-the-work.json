@@ -1,0 +1,188 @@
+{
+  "classes_a_field_fires_on_when_nothing_moved": {
+    "data_content_hash": [],
+    "declared_params": [
+      "unused_param"
+    ],
+    "effective_batch_size": [],
+    "effective_params": [
+      "unused_param"
+    ],
+    "runtime": []
+  },
+  "classes_caught_by_field": {
+    "data_content_hash": [
+      "data_cell",
+      "data_row_order"
+    ],
+    "declared_params": [
+      "config_declared"
+    ],
+    "effective_batch_size": [
+      "env_batch_size"
+    ],
+    "effective_params": [
+      "config_declared",
+      "config_default"
+    ],
+    "runtime": [
+      "hash_seed",
+      "kernel_version",
+      "reduction_chunk"
+    ]
+  },
+  "classes_that_moved_the_model": [
+    "config_declared",
+    "config_default",
+    "data_cell",
+    "data_row_order",
+    "env_batch_size",
+    "hash_seed",
+    "kernel_version",
+    "reduction_chunk"
+  ],
+  "closure_fields": [
+    "data_content_hash",
+    "declared_params",
+    "effective_batch_size",
+    "effective_params",
+    "runtime"
+  ],
+  "closure_fields_declared": [
+    "code_meaning",
+    "data_content_hash",
+    "data_path",
+    "data_rows",
+    "declared_params",
+    "effective_batch_size",
+    "effective_params",
+    "runtime"
+  ],
+  "field_rank": [
+    {
+      "catches": 3,
+      "field": "runtime",
+      "fires_on_still": 0,
+      "share_of_moved": {
+        "floor": 0.125,
+        "high": 0.6942576053973728,
+        "low": 0.13684428582359737,
+        "measured_zero": false,
+        "successes": 3,
+        "trials": 8,
+        "value": 0.375
+      }
+    },
+    {
+      "catches": 2,
+      "field": "data_content_hash",
+      "fires_on_still": 0,
+      "share_of_moved": {
+        "floor": 0.125,
+        "high": 0.5907245696898311,
+        "low": 0.071479212752109,
+        "measured_zero": false,
+        "successes": 2,
+        "trials": 8,
+        "value": 0.25
+      }
+    },
+    {
+      "catches": 2,
+      "field": "effective_params",
+      "fires_on_still": 1,
+      "share_of_moved": {
+        "floor": 0.125,
+        "high": 0.5907245696898311,
+        "low": 0.071479212752109,
+        "measured_zero": false,
+        "successes": 2,
+        "trials": 8,
+        "value": 0.25
+      }
+    },
+    {
+      "catches": 1,
+      "field": "declared_params",
+      "fires_on_still": 1,
+      "share_of_moved": {
+        "floor": 0.125,
+        "high": 0.4708881822128535,
+        "low": 0.02241749145005667,
+        "measured_zero": false,
+        "successes": 1,
+        "trials": 8,
+        "value": 0.125
+      }
+    },
+    {
+      "catches": 1,
+      "field": "effective_batch_size",
+      "fires_on_still": 0,
+      "share_of_moved": {
+        "floor": 0.125,
+        "high": 0.4708881822128535,
+        "low": 0.02241749145005667,
+        "measured_zero": false,
+        "successes": 1,
+        "trials": 8,
+        "value": 0.125
+      }
+    }
+  ],
+  "fields_changed_by_class": {
+    "code_comment": [],
+    "config_declared": [
+      "declared_params",
+      "effective_params"
+    ],
+    "config_default": [
+      "effective_params"
+    ],
+    "data_cell": [
+      "data_content_hash"
+    ],
+    "data_row_order": [
+      "data_content_hash"
+    ],
+    "env_batch_size": [
+      "effective_batch_size"
+    ],
+    "hash_seed": [
+      "runtime"
+    ],
+    "kernel_version": [
+      "runtime"
+    ],
+    "reduction_chunk": [
+      "runtime"
+    ],
+    "unrelated_file": [],
+    "unused_param": [
+      "declared_params",
+      "effective_params"
+    ]
+  },
+  "fields_not_in_the_minimum_cover": [
+    "declared_params"
+  ],
+  "fields_that_catch_nothing": [
+    "code_meaning",
+    "data_path",
+    "data_rows"
+  ],
+  "greedy_cover": [
+    "runtime",
+    "data_content_hash",
+    "effective_params",
+    "effective_batch_size"
+  ],
+  "greedy_is_minimal": true,
+  "minimum_cover": [
+    "data_content_hash",
+    "effective_batch_size",
+    "effective_params",
+    "runtime"
+  ],
+  "minimum_cover_size": 4
+}
