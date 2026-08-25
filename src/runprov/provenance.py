@@ -184,6 +184,23 @@ class RunInputs:
         }
 
 
+def changed_fields(before: Record, after: Record) -> tuple[str, ...]:
+    """Which fields of a record differ between two runs.
+
+    Field level rather than digest level, because "the record moved" is the
+    question a verdict needs and "which part of the record moved" is the question
+    a team asks next: if only one field is doing the work for a class, that is the
+    field they have to start logging.
+    """
+    names = sorted(set(before.fields) | set(after.fields))
+    sentinel = object()
+    return tuple(
+        name
+        for name in names
+        if before.fields.get(name, sentinel) != after.fields.get(name, sentinel)
+    )
+
+
 def artefact_moved(before: Artefact, after: Artefact, significant_digits: int) -> dict[str, bool]:
     """Whether the model changed, answered at both precisions.
 

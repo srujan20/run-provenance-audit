@@ -110,3 +110,30 @@ def test_the_summary_carries_the_hash_and_not_only_the_path(data):
     assert payload["rows"] == data.rows
     assert payload["columns"] == data.columns == len(FEATURE_NAMES)
     assert payload["content_hash"] == data.content_hash
+
+
+def test_the_content_hash_is_memoised_and_still_a_function_of_the_rows(data):
+    """Memoised because the audit reads it about forty times per run.
+
+    The second half is the one that matters: the cache is per object, so a second
+    dataset built from the same spec computes its own and must arrive at the same
+    answer. A cache that made two identical corpora disagree would be worse than
+    no cache.
+    """
+    first = data.content_hash
+    assert data.content_hash is first
+    twin = build_dataset(DatasetSpec(rows=200, label_noise=0.08), seed=11)
+    assert twin.content_hash == first
+    assert twin.with_cell(0, 0, 9.0).content_hash != first
+
+
+def test_two_datasets_compare_by_identity_rather_than_by_field(data):
+    """The generated equality would compare arrays and then raise on the result.
+
+    So it is switched off, and comparing datasets means comparing content hashes,
+    which is spelled out at every call site rather than hidden behind an operator.
+    """
+    twin = build_dataset(DatasetSpec(rows=200, label_noise=0.08), seed=11)
+    assert twin != data
+    assert data == data
+    assert twin.content_hash == data.content_hash

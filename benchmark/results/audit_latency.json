@@ -1,0 +1,76 @@
+{
+  "hardware": {
+    "python": "3.11.15",
+    "machine": "x86_64",
+    "platform": "Linux"
+  },
+  "repeats": 5,
+  "replications": 8,
+  "classes": 11,
+  "rows": [
+    {
+      "rows": 500,
+      "run_p50_ms": 4.36,
+      "record_p50_ms": 10.76,
+      "run_p95_ms": 4.74,
+      "replay_p50_ms": 41.98,
+      "audit_p50_ms": 533.32,
+      "audit_p95_ms": 546.22,
+      "audit_over_run": 122.2
+    },
+    {
+      "rows": 1000,
+      "run_p50_ms": 7.68,
+      "record_p50_ms": 14.02,
+      "run_p95_ms": 8.08,
+      "replay_p50_ms": 73.71,
+      "audit_p50_ms": 662.09,
+      "audit_p95_ms": 685.12,
+      "audit_over_run": 86.2
+    },
+    {
+      "rows": 2000,
+      "run_p50_ms": 15.3,
+      "record_p50_ms": 19.25,
+      "run_p95_ms": 16.29,
+      "replay_p50_ms": 131.16,
+      "audit_p50_ms": 852.55,
+      "audit_p95_ms": 872.39,
+      "audit_over_run": 55.7
+    },
+    {
+      "rows": 4000,
+      "run_p50_ms": 29.49,
+      "record_p50_ms": 31.41,
+      "run_p95_ms": 31.36,
+      "replay_p50_ms": 243.83,
+      "audit_p50_ms": 1166.02,
+      "audit_p95_ms": 1176.34,
+      "audit_over_run": 39.5
+    }
+  ],
+  "by_classes": [
+    {
+      "classes": 1,
+      "includes_subprocess": false,
+      "p50_ms": 385.87
+    },
+    {
+      "classes": 3,
+      "includes_subprocess": false,
+      "p50_ms": 444.2
+    },
+    {
+      "classes": 6,
+      "includes_subprocess": true,
+      "p50_ms": 924.6
+    },
+    {
+      "classes": 11,
+      "includes_subprocess": true,
+      "p50_ms": 1175.11
+    }
+  ],
+  "fixed_cost_estimate_ms": 454.84,
+  "linearity": 0.273
+}

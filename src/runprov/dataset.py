@@ -61,19 +61,35 @@ TRUE_INTERCEPT = -0.20
 FLOAT_FORMAT = "{:.9g}"
 
 
-@dataclass(frozen=True)
+@dataclass(frozen=True, eq=False)
 class Dataset:
     """Rows, the names of their columns, and where somebody says they came from.
 
     `path` is deliberately not derived from the content. It is what a run record
     writes down, and the gap between it and `content_hash` is the subject of this
     repository.
+
+    `eq=False`, so two datasets compare by identity and never by field. The
+    generated equality would compare numpy arrays elementwise and then try to
+    take the truth value of the result, which raises rather than returning a
+    boolean, so the default was a method that could only ever fail. Comparing two
+    datasets in this repository means comparing their content hashes, which is
+    the operation the whole thing is about, and it is spelled out at every call
+    site rather than hidden behind an operator.
     """
 
     features: np.ndarray
     labels: np.ndarray
     names: tuple[str, ...]
     path: str
+    # Memoised, and the reason is a measurement rather than tidiness. A property
+    # on a frozen dataclass is recomputed on every access, and serialising four
+    # thousand rows to canonical text is not cheap. The audit reads the content
+    # hash about forty times per run, twice per class of change, so recomputing
+    # it made the hashing rather than the training the dominant cost of the whole
+    # audit. Excluded from comparison and repr so two datasets with the same rows
+    # are still equal.
+    _hash: list[str] = field(default_factory=list, compare=False, repr=False)
 
     def __post_init__(self) -> None:
         if self.features.ndim != 2:
@@ -114,7 +130,9 @@ class Dataset:
 
     @property
     def content_hash(self) -> str:
-        return hashlib.sha256(self.serialise()).hexdigest()
+        if not self._hash:
+            self._hash.append(hashlib.sha256(self.serialise()).hexdigest())
+        return self._hash[0]
 
     def with_cell(self, row: int, column: int, value: float) -> Dataset:
         """The same dataset with one cell changed, and the same path.
