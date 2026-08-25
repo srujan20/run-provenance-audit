@@ -1,0 +1,81 @@
+# Audit policy for runprov.
+#
+# Every value here is a decision about what is being audited or about what
+# "reproducible" is taken to mean, not a fact about the run. The comment on each
+# says who normally makes that choice and what the experiments measured about it.
+
+dataset:
+  # Rows of training data. Large enough that a single changed cell has to
+  # propagate through the fit rather than dominating it, and small enough that
+  # the audit trains a few hundred models in a couple of minutes. exp01 reports
+  # what a single cell actually moves at this size.
+  rows: 4000
+  # Label noise, so the fit is not separable and the weights keep moving until
+  # the last epoch. A separable problem converges to a corner and then stops
+  # responding to small input changes, which would make every perturbation in
+  # this repository look harmless for a reason that is about the corpus.
+  label_noise: 0.08
+  # The path a run record writes down. Deliberately just a string: the whole
+  # subject of this repository is that it is a name rather than a value, and the
+  # data behind it can change without it moving.
+  path: data/train.csv
+  seed: 11
+
+run:
+  # The feature set, held as a list here and as a frozenset in the code. The set
+  # is not an accident: iterating one is how a real feature pipeline builds a
+  # design matrix, and set iteration order for strings depends on PYTHONHASHSEED.
+  # exp03 measures what that costs.
+  features:
+    - recency
+    - frequency
+    - monetary
+    - tenure
+    - support_tickets
+    - sessions
+    - errors
+    - referrals
+  # Which parameters the caller passed explicitly. Everything else in this block
+  # is a default the code supplies, and the difference is invisible in the
+  # resulting value: a tracker logs what was passed, so a default that changes
+  # moves the model and not the record. This list is the single most consequential
+  # value in the file and exp02 is about it.
+  declared:
+    - features
+    - learning_rate
+    - shuffle_seed
+  learning_rate: 0.08
+  epochs: 12
+  l2: 0.001
+  # Batch size, which the RUNPROV_BATCH_SIZE environment variable overrides
+  # silently. That is not a contrived hook: a training image sets a variable to
+  # fit the box it is running on, and nothing in a tracker's parameter list moves.
+  batch_size: 64
+  init_scale: 0.01
+  shuffle_seed: 7
+
+artefact:
+  # How many significant figures the rounded comparison keeps. Nine, because it
+  # is roughly what a float32 export preserves and roughly what anything
+  # downstream can distinguish. The byte comparison is always computed as well:
+  # the two answer different questions and exp04 measures how far apart they are.
+  significant_digits: 9
+  # Which of the two comparisons the verdict is about. `bytes` is the strict
+  # claim, and it is the default because a reproducibility claim that quietly
+  # means "to nine figures" is the kind of claim that gets repeated without its
+  # qualifier.
+  precision_claim: bytes
+
+audit:
+  # How many times a run is replayed under an identical record to decide whether
+  # it is deterministic at all. Two would be enough to catch a run that moves
+  # every time; more is needed to catch one that moves occasionally, and exp05
+  # reports the smallest count that caught the nondeterminism in this corpus.
+  replications: 8
+  # The seeds the hash seed class is exercised at, each in a fresh interpreter.
+  # Two distinct values are the minimum, since the class being graded is whether
+  # the seed changes the model at all.
+  hash_seeds:
+    - "0"
+    - "1"
+    - "2"
