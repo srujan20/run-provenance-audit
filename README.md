@@ -271,7 +271,7 @@ The honest limit is here rather than at the bottom of the page: this repository 
 In another repository, as a step:
 
 ```yaml
-- uses: srujan20/run-provenance-audit@main
+- uses: srujan20/run-provenance-audit@v1.0.0
   with:
     policy: configs/policy.yaml
     schema: basic
