@@ -1,0 +1,84 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 1020" width="1000" height="1020" role="img">
+  <rect x="0" y="0" width="1000" height="1020" fill="#ffffff" />
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#9aa2aa" />
+    </marker>
+  </defs>
+  <text x="40" y="38" fill="#14171a" font-size="16" font-weight="650" font-family="-apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" text-anchor="start">What a run reads, what its record says, and the four cells between them</text>
+  <rect x="40" y="62" width="440" height="204" rx="6" fill="#e8eef5" stroke="#a9bed4" stroke-width="1.2" />
+  <text x="54" y="87" fill="#14171a" font-size="13.5" font-weight="650" font-family="-apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" text-anchor="start">what the caller passed, and a tracker logs</text>
+  <text x="54" y="108" fill="#5b636b" font-size="11.5" font-weight="400" font-family="-apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" text-anchor="start">the feature list</text>
+  <text x="54" y="127" fill="#5b636b" font-size="11.5" font-weight="400" font-family="-apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" text-anchor="start">the learning rate</text>
+  <text x="54" y="146" fill="#5b636b" font-size="11.5" font-weight="400" font-family="-apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" text-anchor="start">the shuffle seed</text>
+  <text x="54" y="165" fill="#5b636b" font-size="11.5" font-weight="400" font-family="-apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" text-anchor="start">the path the data came from</text>
+  <text x="54" y="184" fill="#5b636b" font-size="11.5" font-weight="400" font-family="-apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" text-anchor="start">the commit the code was at</text>
+  <text x="54" y="203" fill="#5b636b" font-size="11.5" font-weight="400" font-family="-apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" text-anchor="start" />
+  <text x="54" y="222" fill="#5b636b" font-size="11.5" font-weight="400" font-family="-apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" text-anchor="start">five facts, and the run has more</text>
+  <text x="54" y="241" fill="#5b636b" font-size="11.5" font-weight="400" font-family="-apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" text-anchor="start">inputs than that</text>
+  <rect x="520" y="62" width="440" height="204" rx="6" fill="#fdf0d8" stroke="#e5c583" stroke-width="1.2" />
+  <text x="534" y="87" fill="#14171a" font-size="13.5" font-weight="650" font-family="-apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" text-anchor="start">what the code and the machine supplied, and nothing logs</text>
+  <text x="534" y="108" fill="#5b636b" font-size="11.5" font-weight="400" font-family="-apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" text-anchor="start">the defaults the caller never passed</text>
+  <text x="534" y="127" fill="#5b636b" font-size="11.5" font-weight="400" font-family="-apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" text-anchor="start">an environment variable that overrode one</text>
+  <text x="534" y="146" fill="#5b636b" font-size="11.5" font-weight="400" font-family="-apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" text-anchor="start">the bytes behind the path, which can change</text>
+  <text x="534" y="165" fill="#5b636b" font-size="11.5" font-weight="400" font-family="-apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" text-anchor="start">the iteration order of a set of feature names</text>
+  <text x="534" y="184" fill="#5b636b" font-size="11.5" font-weight="400" font-family="-apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" text-anchor="start">the reduction order of a threaded sum</text>
+  <text x="534" y="203" fill="#5b636b" font-size="11.5" font-weight="400" font-family="-apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" text-anchor="start">which kernel a library minor version ships</text>
+  <text x="534" y="222" fill="#5b636b" font-size="11.5" font-weight="400" font-family="-apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" text-anchor="start" />
+  <text x="534" y="241" fill="#5b636b" font-size="11.5" font-weight="400" font-family="-apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" text-anchor="start">each of these moves the model</text>
+  <text x="40" y="298" fill="#5b636b" font-size="11" font-weight="600" font-family="-apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" text-anchor="start">three records, from the one everybody ships to the one that closes</text>
+  <rect x="40" y="320" width="290" height="160" rx="6" fill="#fdf0d8" stroke="#e5c583" stroke-width="1.2" />
+  <text x="54" y="345" fill="#14171a" font-size="13.5" font-weight="650" font-family="-apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" text-anchor="start">basic</text>
+  <text x="54" y="366" fill="#5b636b" font-size="11" font-weight="400" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" text-anchor="start" xml:space="preserve">commit</text>
+  <text x="54" y="382" fill="#5b636b" font-size="11" font-weight="400" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" text-anchor="start" xml:space="preserve">declared params</text>
+  <text x="54" y="398" fill="#5b636b" font-size="11" font-weight="400" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" text-anchor="start" xml:space="preserve">data path</text>
+  <text x="54" y="414" fill="#5b636b" font-size="11" font-weight="400" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" text-anchor="start" xml:space="preserve" />
+  <text x="54" y="430" fill="#5b636b" font-size="11" font-weight="400" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" text-anchor="start" xml:space="preserve">what a tracker gives</text>
+  <text x="54" y="446" fill="#5b636b" font-size="11" font-weight="400" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" text-anchor="start" xml:space="preserve">you out of the box</text>
+  <rect x="355" y="320" width="290" height="160" rx="6" fill="#fdf0d8" stroke="#e5c583" stroke-width="1.2" />
+  <text x="369" y="345" fill="#14171a" font-size="13.5" font-weight="650" font-family="-apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" text-anchor="start">content</text>
+  <text x="369" y="366" fill="#5b636b" font-size="11" font-weight="400" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" text-anchor="start" xml:space="preserve">the above, plus</text>
+  <text x="369" y="382" fill="#5b636b" font-size="11" font-weight="400" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" text-anchor="start" xml:space="preserve">data content hash</text>
+  <text x="369" y="398" fill="#5b636b" font-size="11" font-weight="400" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" text-anchor="start" xml:space="preserve" />
+  <text x="369" y="414" fill="#5b636b" font-size="11" font-weight="400" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" text-anchor="start" xml:space="preserve">the change most teams</text>
+  <text x="369" y="430" fill="#5b636b" font-size="11" font-weight="400" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" text-anchor="start" xml:space="preserve">make first, and the</text>
+  <text x="369" y="446" fill="#5b636b" font-size="11" font-weight="400" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" text-anchor="start" xml:space="preserve">right one</text>
+  <rect x="670" y="320" width="290" height="160" rx="6" fill="#eef4ea" stroke="#b3cba4" stroke-width="1.2" />
+  <text x="684" y="345" fill="#14171a" font-size="13.5" font-weight="650" font-family="-apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" text-anchor="start">closure</text>
+  <text x="684" y="366" fill="#5b636b" font-size="11" font-weight="400" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" text-anchor="start" xml:space="preserve">content hash</text>
+  <text x="684" y="382" fill="#5b636b" font-size="11" font-weight="400" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" text-anchor="start" xml:space="preserve">effective params</text>
+  <text x="684" y="398" fill="#5b636b" font-size="11" font-weight="400" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" text-anchor="start" xml:space="preserve">runtime fingerprint</text>
+  <text x="684" y="414" fill="#5b636b" font-size="11" font-weight="400" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" text-anchor="start" xml:space="preserve">meaning of the code,</text>
+  <text x="684" y="430" fill="#5b636b" font-size="11" font-weight="400" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" text-anchor="start" xml:space="preserve">not its text</text>
+  <text x="684" y="446" fill="#5b636b" font-size="11" font-weight="400" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" text-anchor="start" xml:space="preserve" />
+  <text x="684" y="462" fill="#5b636b" font-size="11" font-weight="400" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" text-anchor="start" xml:space="preserve">closes over all of it</text>
+  <text x="40" y="512" fill="#5b636b" font-size="11" font-weight="600" font-family="-apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" text-anchor="start">change one input, train again, and put the pair in one of four cells</text>
+  <text x="40" y="530" fill="#5b636b" font-size="10" font-weight="400" font-family="-apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" text-anchor="start">the audit measures what the run depends on, rather than reading what the record claims</text>
+  <rect x="40" y="558" width="440" height="92" rx="6" fill="#eef4ea" stroke="#b3cba4" stroke-width="1.2" />
+  <text x="54" y="583" fill="#14171a" font-size="13.5" font-weight="650" font-family="-apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" text-anchor="start">caught</text>
+  <text x="54" y="604" fill="#5b636b" font-size="11.5" font-weight="400" font-family="-apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" text-anchor="start">the model moved and the record moved</text>
+  <rect x="520" y="558" width="440" height="92" rx="6" fill="#fdf0d8" stroke="#e5c583" stroke-width="1.2" />
+  <text x="534" y="583" fill="#14171a" font-size="13.5" font-weight="650" font-family="-apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" text-anchor="start">silent</text>
+  <text x="534" y="604" fill="#5b636b" font-size="11.5" font-weight="400" font-family="-apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" text-anchor="start">the model moved and the record did not.</text>
+  <text x="534" y="623" fill="#5b636b" font-size="11.5" font-weight="400" font-family="-apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" text-anchor="start">Two different models, one provenance</text>
+  <rect x="40" y="666" width="440" height="92" rx="6" fill="#f2f4f6" stroke="#5b636b" stroke-width="1.2" />
+  <text x="54" y="691" fill="#14171a" font-size="13.5" font-weight="650" font-family="-apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" text-anchor="start">spurious</text>
+  <text x="54" y="712" fill="#5b636b" font-size="11.5" font-weight="400" font-family="-apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" text-anchor="start">the record moved and the model did not.</text>
+  <text x="54" y="731" fill="#5b636b" font-size="11.5" font-weight="400" font-family="-apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" text-anchor="start">Why provenance checks get switched off</text>
+  <rect x="520" y="666" width="440" height="92" rx="6" fill="#f2f4f6" stroke="#5b636b" stroke-width="1.2" />
+  <text x="534" y="691" fill="#14171a" font-size="13.5" font-weight="650" font-family="-apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" text-anchor="start">quiet</text>
+  <text x="534" y="712" fill="#5b636b" font-size="11.5" font-weight="400" font-family="-apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" text-anchor="start">neither moved, and there is nothing to say</text>
+  <line x1="260" y1="760" x2="260" y2="782" stroke="#9aa2aa" stroke-width="1.2" />
+  <line x1="740" y1="760" x2="740" y2="782" stroke="#9aa2aa" stroke-width="1.2" />
+  <line x1="260" y1="782" x2="740" y2="782" stroke="#9aa2aa" stroke-width="1.2" />
+  <line x1="500" y1="782" x2="500" y2="808" stroke="#9aa2aa" stroke-width="1.2" marker-end="url(#arrow)" />
+  <rect x="40" y="812" width="920" height="116" rx="6" fill="#f2f4f6" stroke="#5b636b" stroke-width="1.2" />
+  <text x="54" y="837" fill="#14171a" font-size="13.5" font-weight="650" font-family="-apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" text-anchor="start">Three verdicts, and the order between them is the design decision</text>
+  <text x="54" y="858" fill="#5b636b" font-size="11.5" font-weight="400" font-family="-apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" text-anchor="start">not-determinable, exit 2, when the same run under an identical record produced more than</text>
+  <text x="54" y="877" fill="#5b636b" font-size="11.5" font-weight="400" font-family="-apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" text-anchor="start">one model. It outranks the others: a class that moved the model then cannot be told apart</text>
+  <text x="54" y="896" fill="#5b636b" font-size="11.5" font-weight="400" font-family="-apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" text-anchor="start">from one that did not.   silently-divergent, exit 1.   provenance-complete, exit 0, and only then.</text>
+  <text x="40" y="958" fill="#5b636b" font-size="11" font-weight="400" font-family="-apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" text-anchor="start">The left column is what a run record contains. The right column is what a run reads. The audit is about the gap.</text>
+  <text x="40" y="977" fill="#5b636b" font-size="11" font-weight="400" font-family="-apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" text-anchor="start">A silent cell is not a gap in instrumentation, it is a fact about which inputs the schema is a function of.</text>
+  <text x="40" y="1000" fill="#9aa2aa" font-size="10" font-weight="400" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" text-anchor="start">tools/render_diagram.py, plain text elements only, no foreignObject</text>
+</svg>
