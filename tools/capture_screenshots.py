@@ -39,40 +39,39 @@ SCALE = 2
 
 SHOT_PLAN = (
     {
-        "name": "audit-order-dependent",
-        "report": "marginal",
+        "name": "audit-silently-divergent",
+        "report": "basic",
         "from_heading": None,
-        "to_heading": "What each scheme says, and whether it divides that total",
+        "to_heading": "What each record schema did with each class of change",
         "caption": (
-            "The cache aware bill, audited: exit 1, because a tenant's share moves "
-            "with arrival order"
+            "The record almost everyone ships, audited: exit 1, and the replay it "
+            "is trusted on top of"
         ),
     },
     {
-        "name": "audit-five-schemes",
-        "report": "marginal",
-        "from_heading": "What each scheme says, and whether it divides that total",
-        "to_heading": "The shipped scheme against the fair split, per tenant",
+        "name": "audit-the-classes",
+        "report": "basic",
+        "from_heading": "What each record schema did with each class of change",
+        "to_heading": "The column this report exists for",
         "caption": (
-            "Five divisions of one bill. The only column that sums to it is the one "
-            "that moves with arrival order"
+            "Eleven classes of change, what each did to the model, and what each record noticed"
         ),
     },
     {
-        "name": "audit-per-tenant",
-        "report": "marginal",
-        "from_heading": "The shipped scheme against the fair split, per tenant",
+        "name": "audit-the-counts",
+        "report": "basic",
+        "from_heading": "The column this report exists for",
         "to_heading": None,
-        "caption": "The rows a customer would see, against what they would owe on a fair split",
+        "caption": "Silent first, caught second, which is the opposite of a dashboard's order",
     },
     {
-        "name": "audit-not-an-attribution",
-        "report": "per_request",
+        "name": "audit-not-determinable",
+        "report": "unseeded",
         "from_heading": None,
-        "to_heading": "What each scheme says, and whether it divides that total",
+        "to_heading": "What each record schema did with each class of change",
         "caption": (
-            "The bill almost everybody sends, audited: exit 2, because it is not a "
-            "division of anything the server spent"
+            "An unseeded initialisation: eight replays, eight models, one record. "
+            "Exit 2, and no schema fixes it"
         ),
     },
 )
@@ -81,32 +80,35 @@ SHOT_PLAN = (
 def build_reports() -> dict[str, Path]:
     """Produce the real reports the shots are taken of.
 
-    Two of them, from one workload at one capacity, differing only in which
-    scheme the tool was asked to audit. The second is the one the README is
-    really about: a per request token count, which is what almost every provider
-    invoices, audited and returning exit 2 because it is not a division of what
-    the server spent.
+    Two of them. The second is the one the README is really about: the same run
+    with its initial weights drawn from an unseeded source, where the replay
+    produces a different model every time under a byte identical record and the
+    tool returns exit 2 rather than grading anything.
     """
     import sys
 
     sys.path.insert(0, str(REPO / "src"))
 
-    from prefixcost.audit import audit
-    from prefixcost.config import load_policy
-    from prefixcost.report import html_report
-    from prefixcost.workload import build_workload
+    from runprov.audit import audit
+    from runprov.config import load_policy
+    from runprov.inputs import build_inputs
+    from runprov.perturb import unseeded
+    from runprov.report import html_report
 
     BUILD.mkdir(parents=True, exist_ok=True)
     policy = load_policy()
-    workload = build_workload(policy, seed=11)
+    inputs = build_inputs(policy, environ={})
 
     paths = {}
-    for scheme in ("marginal", "per_request"):
-        destination = BUILD / f"{scheme}.html"
-        destination.write_text(
-            html_report(audit(workload, policy, scheme=scheme), policy), encoding="utf-8"
-        )
-        paths[scheme] = destination
+    steady = BUILD / "basic.html"
+    steady.write_text(html_report(audit(inputs, policy, schema="basic"), policy), encoding="utf-8")
+    paths["basic"] = steady
+
+    noisy = BUILD / "unseeded.html"
+    noisy.write_text(
+        html_report(audit(unseeded(inputs), policy, schema="closure"), policy), encoding="utf-8"
+    )
+    paths["unseeded"] = noisy
     return paths
 
 

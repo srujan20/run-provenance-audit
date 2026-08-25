@@ -1,0 +1,170 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+
+jobs:
+  lint:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install ruff
+      - run: ruff check src tests tools experiments benchmark
+      - run: ruff format --check src tests tools experiments benchmark
+
+  # Installs without any extra beyond dev, which is the job that catches an
+  # optional dependency imported at module scope. mlflow, Playwright and
+  # matplotlib are all deliberately absent here: a machine with them installed is
+  # exactly the machine that cannot catch that bug.
+  test:
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        python-version: ["3.11", "3.12", "3.13"]
+    steps:
+      # fetch-depth: 0, and this line is why a sibling repository had four of
+      # five jobs red. actions/checkout clones with depth 1 by default, so
+      # `git log` on the runner returns exactly one commit, and
+      # tests/test_repo_hygiene.py asserts the history has at least five. The
+      # suite was green on every machine that had the history and red on the only
+      # machine that did not.
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python-version }}
+      - run: pip install -e ".[dev]"
+      - name: Tests
+        run: |
+          python -m pytest -q --junitxml=reports/junit.xml \
+            --cov=runprov --cov-report=json:reports/coverage.json \
+            --cov-report=xml:reports/coverage.xml
+      - name: Coverage floor
+        run: |
+          python - <<'PY'
+          import json, sys
+          floor = 99.0
+          covered = json.load(open("reports/coverage.json"))["totals"]["percent_covered"]
+          print(f"line coverage {covered:.2f}, floor {floor}")
+          sys.exit(0 if covered >= floor else 1)
+          PY
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: test-reports-${{ matrix.python-version }}
+          path: reports/
+
+  # The tool run as a consumer would run it, through its own composite action,
+  # which is the only job that would notice `action.yml` drifting from the CLI it
+  # wraps. All three verdicts are exercised on purpose: a step that only ever sees
+  # exit 0 is not testing an exit code.
+  action:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: ./
+        id: shipped
+        with:
+          schema: basic
+          silently-divergent-fails: "false"
+      - name: The record everybody ships is silent on most of what moves the model
+        run: |
+          echo "verdict ${{ steps.shipped.outputs.verdict }}, exit ${{ steps.shipped.outputs.exit-code }}"
+          test "${{ steps.shipped.outputs.verdict }}" = "silently-divergent"
+      - uses: ./
+        id: closure
+        with:
+          schema: closure
+      - name: The record that closes over the runtime catches every class here
+        run: |
+          echo "verdict ${{ steps.closure.outputs.verdict }}"
+          test "${{ steps.closure.outputs.verdict }}" = "provenance-complete"
+      - uses: ./
+        id: unseeded
+        with:
+          schema: closure
+          nondeterministic: "true"
+          kinds: data_cell
+          not-determinable-fails: "false"
+      - name: An unseeded run is not determinable, whatever the record carries
+        run: |
+          echo "verdict ${{ steps.unseeded.outputs.verdict }}"
+          test "${{ steps.unseeded.outputs.verdict }}" = "not-determinable"
+
+  # The only job that re-measures a published figure, with pinned dependency
+  # versions. The test suite asserts identities and properties so it runs against
+  # whatever resolves on three Pythons; a published rate is worth nothing if it
+  # moves with a minor bump, so it is measured once, here, against exact pins.
+  receipts:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - run: |
+          pip install -r requirements-receipts.txt
+          pip install -e ".[dev]"
+      - name: The suite, so the collector can read its reports
+        run: |
+          python -m pytest -q --junitxml=reports/junit.xml \
+            --cov=runprov --cov-report=json:reports/coverage.json
+      - name: Re-run every experiment from scratch
+        run: |
+          rm -rf docs/experiments
+          make experiments
+      - name: Re-measure every published figure
+        run: python tools/collect_metrics.py --skip-tests --skip-experiments
+      - name: Check the documents against the code
+        run: python tools/check_numbers.py --strict --summary "$GITHUB_STEP_SUMMARY"
+      - name: Publish the awkward table to the job summary
+        if: always()
+        run: |
+          python - <<'PY' >> "$GITHUB_STEP_SUMMARY"
+          import json
+          metrics = json.load(open("docs/metrics.json"))["metrics"]
+          rows = [
+              ("classes of change that move the model", metrics["classes_that_move"]),
+              ("what the record everybody ships catches", metrics["basic_caught"]),
+              ("what it is silent on", metrics["basic_silent"]),
+              ("what it fires on where nothing moved", metrics["basic_spurious"]),
+              ("what hashing the data adds", metrics["content_caught"]),
+              ("what a record closing over the runtime catches", metrics["closure_caught"]),
+              ("catch rate, shipped record", metrics["basic_catch_rate"]),
+              ("catch rate, closure record, lower bound of the interval",
+               metrics["closure_catch_rate_low"]),
+              ("models from three PYTHONHASHSEED values", metrics["distinct_models_hash_seed"]),
+              ("models from eight replays of an unseeded run",
+               metrics["unseeded_distinct_models"]),
+              ("closure fields needed to catch everything", metrics["minimum_cover_size"]),
+          ]
+          print("### The numbers this build would rather not publish\n")
+          print("| quantity | value |")
+          print("| --- | --- |")
+          for name, value in rows:
+              print(f"| {name} | {value} |")
+          PY
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: experiment-json
+          path: |
+            docs/experiments/
+            docs/metrics.json

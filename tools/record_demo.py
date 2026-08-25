@@ -39,24 +39,24 @@ HEIGHT = 600
 FPS = 8
 GIF_WIDTH = 620
 
-WARMUP = [sys.executable, "-m", "prefixcost", "--version"]
+WARMUP = [sys.executable, "-m", "runprov", "--version"]
 
-# Ordered as the argument, not as the feature list: what the configuration is,
-# then the bill almost everybody sends, then the bill a cache aware team arrives
-# at, then what the cache is actually doing, then the receipts.
+# Ordered as the argument, not as the feature list: what is being audited, then
+# the record a run actually carries, then the grading, then the verdict no better
+# record can escape, then the receipts.
 SEGMENTS = (
-    ("What this configuration will build, and what each scheme is", ["plan"]),
+    ("What this configuration will audit, and every class of change", ["plan"]),
     (
-        "A per request token count, audited. Exit 2: it is not a division of the spend",
-        ["audit", "--seed", "11", "--scheme", "per_request", "--orderings", "6"],
+        "One run's provenance under each schema, and the model it produced",
+        ["record"],
     ),
     (
-        "Charge for the tokens actually processed. Exit 1: the shares move with arrival order",
-        ["audit", "--seed", "11", "--scheme", "marginal", "--orderings", "6"],
+        "The record almost everyone ships, graded. Exit 1: silent on most of what moves the model",
+        ["audit", "--schema", "basic"],
     ),
     (
-        "What the prefix cache buys, by capacity. Above the working set it evicts nothing",
-        ["cache", "--seed", "11", "--capacities", "0", "2000", "8000", "24613", "32000"],
+        "The same run with an unseeded initialisation. Exit 2, and no schema fixes it",
+        ["audit", "--schema", "closure", "--nondeterministic", "--kinds", "data_cell"],
     ),
 )
 
@@ -73,8 +73,8 @@ class Captured:
 
 
 def capture(label: str, argv: list[str], *, module: bool) -> Captured:
-    command = f"python -m prefixcost {' '.join(argv)}" if module else f"python {' '.join(argv)}"
-    full = [sys.executable, "-m", "prefixcost", *argv] if module else [sys.executable, *argv]
+    command = f"python -m runprov {' '.join(argv)}" if module else f"python {' '.join(argv)}"
+    full = [sys.executable, "-m", "runprov", *argv] if module else [sys.executable, *argv]
     started = time.perf_counter()
     completed = subprocess.run(full, cwd=REPO, capture_output=True, text=True, check=False)
     elapsed = time.perf_counter() - started
@@ -232,6 +232,28 @@ def main() -> int:
         ]
     )
 
+    # How long the finished video actually runs, asked of the file rather than
+    # inferred from the command timings. The sum of the measured durations is
+    # much shorter than the video, because the player types each command and
+    # holds on the output, and a README heading that promised the shorter number
+    # would be wrong about the thing a reader is about to watch.
+    probed = subprocess.run(
+        [
+            "ffprobe",
+            "-v",
+            "error",
+            "-show_entries",
+            "format=duration",
+            "-of",
+            "csv=p=0",
+            str(mp4),
+        ],
+        capture_output=True,
+        text=True,
+        check=False,
+    )
+    video_seconds = round(float(probed.stdout.strip()), 2) if probed.returncode == 0 else None
+
     manifest = {
         "note": (
             "every line of terminal text is captured stdout from a command that ran, and "
@@ -241,6 +263,7 @@ def main() -> int:
         "fps": FPS,
         "gif_width": GIF_WIDTH,
         "mp4_bytes": mp4.stat().st_size,
+        "video_seconds": video_seconds,
         "gif_bytes": gif.stat().st_size,
         "commands": [
             {

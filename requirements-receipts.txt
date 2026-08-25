@@ -1,0 +1,13 @@
+# Pinned for the job that publishes figures. The test suite asserts identities and
+# properties, so it runs on three Python versions against whatever resolves. The
+# published figures are re-measured only in the receipts job, with these exact
+# versions.
+#
+# numpy is the one that matters, and more than usual here. It draws the corpus and
+# it performs the reductions whose ordering two of the perturbation classes are
+# about, so a minor version that changed a pairwise summation would legitimately
+# change which classes move the model in the last bits. Pinning it is what keeps
+# the published table a measurement rather than a description of whatever
+# resolved that morning.
+numpy==2.4.4
+PyYAML==6.0.3

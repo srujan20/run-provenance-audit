@@ -1,0 +1,573 @@
+{
+  "anchors": {
+    "basic_catch_rate": [
+      "a catch rate of {}"
+    ],
+    "basic_caught": [
+      "catches {} of the eight"
+    ],
+    "basic_silent": [
+      "silent on {} of them"
+    ],
+    "basic_spurious": [
+      "fires on {} where nothing"
+    ],
+    "bench_audit_large_ms": [
+      "the audit takes {} ms"
+    ],
+    "bench_fixed_ms": [
+      "a fixed {} ms"
+    ],
+    "bench_largest_rows": [
+      "out to {} rows"
+    ],
+    "bench_python": [
+      "Python {}"
+    ],
+    "bench_ratio_large": [
+      "falls to {} at the largest"
+    ],
+    "bench_ratio_small": [
+      "{} training runs at the smallest"
+    ],
+    "bench_record_large_ms": [
+      "records cost {} ms"
+    ],
+    "bench_repeats": [
+      "{} timed repeats"
+    ],
+    "bench_run_large_ms": [
+      "one run takes {} ms"
+    ],
+    "bench_smallest_rows": [
+      "from {} rows"
+    ],
+    "cell_bench_1000_audit": [
+      "| {} |"
+    ],
+    "cell_bench_1000_ratio": [
+      "| {} |"
+    ],
+    "cell_bench_1000_record": [
+      "| {} |"
+    ],
+    "cell_bench_1000_rows": [
+      "| {} |"
+    ],
+    "cell_bench_1000_run": [
+      "| {} |"
+    ],
+    "cell_bench_2000_audit": [
+      "| {} |"
+    ],
+    "cell_bench_2000_ratio": [
+      "| {} |"
+    ],
+    "cell_bench_2000_record": [
+      "| {} |"
+    ],
+    "cell_bench_2000_rows": [
+      "| {} |"
+    ],
+    "cell_bench_2000_run": [
+      "| {} |"
+    ],
+    "cell_bench_4000_audit": [
+      "| {} |"
+    ],
+    "cell_bench_4000_ratio": [
+      "| {} |"
+    ],
+    "cell_bench_4000_record": [
+      "| {} |"
+    ],
+    "cell_bench_4000_rows": [
+      "| {} |"
+    ],
+    "cell_bench_4000_run": [
+      "| {} |"
+    ],
+    "cell_bench_500_audit": [
+      "| {} |"
+    ],
+    "cell_bench_500_ratio": [
+      "| {} |"
+    ],
+    "cell_bench_500_record": [
+      "| {} |"
+    ],
+    "cell_bench_500_rows": [
+      "| {} |"
+    ],
+    "cell_bench_500_run": [
+      "| {} |"
+    ],
+    "cell_class_code_comment_basic": [
+      "| {} |"
+    ],
+    "cell_class_code_comment_closure": [
+      "| {} |"
+    ],
+    "cell_class_code_comment_content": [
+      "| {} |"
+    ],
+    "cell_class_config_declared_basic": [
+      "| {} |"
+    ],
+    "cell_class_config_declared_closure": [
+      "| {} |"
+    ],
+    "cell_class_config_declared_content": [
+      "| {} |"
+    ],
+    "cell_class_config_default_basic": [
+      "| {} |"
+    ],
+    "cell_class_config_default_closure": [
+      "| {} |"
+    ],
+    "cell_class_config_default_content": [
+      "| {} |"
+    ],
+    "cell_class_data_cell_basic": [
+      "| {} |"
+    ],
+    "cell_class_data_cell_closure": [
+      "| {} |"
+    ],
+    "cell_class_data_cell_content": [
+      "| {} |"
+    ],
+    "cell_class_data_row_order_basic": [
+      "| {} |"
+    ],
+    "cell_class_data_row_order_closure": [
+      "| {} |"
+    ],
+    "cell_class_data_row_order_content": [
+      "| {} |"
+    ],
+    "cell_class_env_batch_size_basic": [
+      "| {} |"
+    ],
+    "cell_class_env_batch_size_closure": [
+      "| {} |"
+    ],
+    "cell_class_env_batch_size_content": [
+      "| {} |"
+    ],
+    "cell_class_hash_seed_basic": [
+      "| {} |"
+    ],
+    "cell_class_hash_seed_closure": [
+      "| {} |"
+    ],
+    "cell_class_hash_seed_content": [
+      "| {} |"
+    ],
+    "cell_class_kernel_version_basic": [
+      "| {} |"
+    ],
+    "cell_class_kernel_version_closure": [
+      "| {} |"
+    ],
+    "cell_class_kernel_version_content": [
+      "| {} |"
+    ],
+    "cell_class_reduction_chunk_basic": [
+      "| {} |"
+    ],
+    "cell_class_reduction_chunk_closure": [
+      "| {} |"
+    ],
+    "cell_class_reduction_chunk_content": [
+      "| {} |"
+    ],
+    "cell_class_unrelated_file_basic": [
+      "| {} |"
+    ],
+    "cell_class_unrelated_file_closure": [
+      "| {} |"
+    ],
+    "cell_class_unrelated_file_content": [
+      "| {} |"
+    ],
+    "cell_class_unused_param_basic": [
+      "| {} |"
+    ],
+    "cell_class_unused_param_closure": [
+      "| {} |"
+    ],
+    "cell_class_unused_param_content": [
+      "| {} |"
+    ],
+    "cell_dist_code_comment": [
+      "| {} |"
+    ],
+    "cell_dist_config_declared": [
+      "| {} |"
+    ],
+    "cell_dist_config_default": [
+      "| {} |"
+    ],
+    "cell_dist_data_cell": [
+      "| {} |"
+    ],
+    "cell_dist_data_row_order": [
+      "| {} |"
+    ],
+    "cell_dist_env_batch_size": [
+      "| {} |"
+    ],
+    "cell_dist_kernel_version": [
+      "| {} |"
+    ],
+    "cell_dist_reduction_chunk": [
+      "| {} |"
+    ],
+    "cell_dist_unrelated_file": [
+      "| {} |"
+    ],
+    "cell_dist_unused_param": [
+      "| {} |"
+    ],
+    "cell_field_data_content_hash_catches": [
+      "| {} |"
+    ],
+    "cell_field_data_content_hash_fires": [
+      "| {} |"
+    ],
+    "cell_field_declared_params_catches": [
+      "| {} |"
+    ],
+    "cell_field_declared_params_fires": [
+      "| {} |"
+    ],
+    "cell_field_effective_batch_size_catches": [
+      "| {} |"
+    ],
+    "cell_field_effective_batch_size_fires": [
+      "| {} |"
+    ],
+    "cell_field_effective_params_catches": [
+      "| {} |"
+    ],
+    "cell_field_effective_params_fires": [
+      "| {} |"
+    ],
+    "cell_field_runtime_catches": [
+      "| {} |"
+    ],
+    "cell_field_runtime_fires": [
+      "| {} |"
+    ],
+    "cell_prec_12_moved": [
+      "| {} |"
+    ],
+    "cell_prec_12_silent": [
+      "| {} |"
+    ],
+    "cell_prec_15_moved": [
+      "| {} |"
+    ],
+    "cell_prec_15_silent": [
+      "| {} |"
+    ],
+    "cell_prec_2_moved": [
+      "| {} |"
+    ],
+    "cell_prec_2_silent": [
+      "| {} |"
+    ],
+    "cell_prec_3_moved": [
+      "| {} |"
+    ],
+    "cell_prec_3_silent": [
+      "| {} |"
+    ],
+    "cell_prec_4_moved": [
+      "| {} |"
+    ],
+    "cell_prec_4_silent": [
+      "| {} |"
+    ],
+    "cell_prec_6_moved": [
+      "| {} |"
+    ],
+    "cell_prec_6_silent": [
+      "| {} |"
+    ],
+    "cell_prec_9_moved": [
+      "| {} |"
+    ],
+    "cell_prec_9_silent": [
+      "| {} |"
+    ],
+    "cells_identical_across_corpora": [
+      "identical on all {} corpora"
+    ],
+    "classes": [
+      "{} classes of change"
+    ],
+    "classes_hidden_below_nine": [
+      "hides {} of them"
+    ],
+    "classes_that_move": [
+      "{} of them move the model"
+    ],
+    "classes_that_move_nothing": [
+      "{} move nothing"
+    ],
+    "classes_visible_at_three": [
+      "{} are visible at three"
+    ],
+    "classes_visible_by_bytes": [
+      "{} classes are visible"
+    ],
+    "closure_catch_rate": [
+      "reaches {} and"
+    ],
+    "closure_catch_rate_low": [
+      "interval still reaches down to {}"
+    ],
+    "closure_caught": [
+      "closure record catches {}"
+    ],
+    "closure_fields": [
+      "{} fields"
+    ],
+    "closure_silent": [
+      "silent on {}, and"
+    ],
+    "closure_spurious": [
+      "fires spuriously on {}"
+    ],
+    "coarsest_precision_note": [
+      "up to {} significant figures"
+    ],
+    "content_catch_rate": [
+      "rises to {} once"
+    ],
+    "content_caught": [
+      "hashing the data catches {}"
+    ],
+    "content_silent": [
+      "still silent on {}"
+    ],
+    "corpora": [
+      "{} corpora"
+    ],
+    "coverage_line_pct": [
+      "{} percent line coverage",
+      "{}% line coverage"
+    ],
+    "demo_seconds_about": [
+      "about {} seconds"
+    ],
+    "digits_swept": [
+      "{} precisions"
+    ],
+    "distinct_models_hash_seed": [
+      "{} different models"
+    ],
+    "distinct_models_sorted": [
+      "one line brings that to {}"
+    ],
+    "distinct_orders": [
+      "{} different column orders"
+    ],
+    "features": [
+      "{} features"
+    ],
+    "fields_that_catch_nothing": [
+      "{} of the closure fields never"
+    ],
+    "hash_seed_coefficient_gap": [
+      "worst coefficient by {}"
+    ],
+    "hash_seed_loss_spread": [
+      "losses differ by {}"
+    ],
+    "hash_seeds": [
+      "{} fresh interpreters"
+    ],
+    "largest_stand_in_distance": [
+      "move them by {}"
+    ],
+    "minimum_cover_size": [
+      "{} of them are enough"
+    ],
+    "replications": [
+      "{} replications"
+    ],
+    "rows": [
+      "{} rows of training data"
+    ],
+    "smallest_real_distance": [
+      "moves the weights by {}"
+    ],
+    "tests_total": [
+      "{} tests"
+    ],
+    "top_field_catches": [
+      "catches {} classes on its own"
+    ],
+    "unseeded_distinct_models": [
+      "produced {} different models"
+    ],
+    "unseeded_record_identical": [
+      "record identical {} of the time"
+    ]
+  },
+  "checked_documents": [
+    "README.md",
+    "docs/defense-guide.md",
+    "docs/adr/ADR-001-perturb-the-run-rather-than-read-the-record.md",
+    "docs/adr/ADR-002-two-digests-because-reproducible-is-two-claims.md",
+    "docs/adr/ADR-003-hash-what-the-code-means-not-what-it-says.md",
+    "docs/adr/ADR-004-not-determinable-outranks-silently-divergent.md",
+    "docs/adr/ADR-005-the-hash-seed-class-launches-an-interpreter.md"
+  ],
+  "metrics": {
+    "basic_catch_rate": 0.125,
+    "basic_caught": 1,
+    "basic_silent": 7,
+    "basic_spurious": 3,
+    "bench_audit_large_ms": 1166.0,
+    "bench_fixed_ms": 454.8,
+    "bench_largest_rows": 4000,
+    "bench_python": "3.11.15",
+    "bench_ratio_large": 39.5,
+    "bench_ratio_small": 122.2,
+    "bench_record_large_ms": 31.4,
+    "bench_repeats": 5,
+    "bench_run_large_ms": 29.5,
+    "bench_smallest_rows": 500,
+    "cell_bench_1000_audit": 662.1,
+    "cell_bench_1000_ratio": 86.2,
+    "cell_bench_1000_record": 14.0,
+    "cell_bench_1000_rows": 1000,
+    "cell_bench_1000_run": 7.7,
+    "cell_bench_2000_audit": 852.5,
+    "cell_bench_2000_ratio": 55.7,
+    "cell_bench_2000_record": 19.2,
+    "cell_bench_2000_rows": 2000,
+    "cell_bench_2000_run": 15.3,
+    "cell_bench_4000_audit": 1166.0,
+    "cell_bench_4000_ratio": 39.5,
+    "cell_bench_4000_record": 31.4,
+    "cell_bench_4000_rows": 4000,
+    "cell_bench_4000_run": 29.5,
+    "cell_bench_500_audit": 533.3,
+    "cell_bench_500_ratio": 122.2,
+    "cell_bench_500_record": 10.8,
+    "cell_bench_500_rows": 500,
+    "cell_bench_500_run": 4.4,
+    "cell_class_code_comment_basic": "spurious",
+    "cell_class_code_comment_closure": "quiet",
+    "cell_class_code_comment_content": "spurious",
+    "cell_class_config_declared_basic": "caught",
+    "cell_class_config_declared_closure": "caught",
+    "cell_class_config_declared_content": "caught",
+    "cell_class_config_default_basic": "silent",
+    "cell_class_config_default_closure": "caught",
+    "cell_class_config_default_content": "silent",
+    "cell_class_data_cell_basic": "silent",
+    "cell_class_data_cell_closure": "caught",
+    "cell_class_data_cell_content": "caught",
+    "cell_class_data_row_order_basic": "silent",
+    "cell_class_data_row_order_closure": "caught",
+    "cell_class_data_row_order_content": "caught",
+    "cell_class_env_batch_size_basic": "silent",
+    "cell_class_env_batch_size_closure": "caught",
+    "cell_class_env_batch_size_content": "silent",
+    "cell_class_hash_seed_basic": "silent",
+    "cell_class_hash_seed_closure": "caught",
+    "cell_class_hash_seed_content": "silent",
+    "cell_class_kernel_version_basic": "silent",
+    "cell_class_kernel_version_closure": "caught",
+    "cell_class_kernel_version_content": "silent",
+    "cell_class_reduction_chunk_basic": "silent",
+    "cell_class_reduction_chunk_closure": "caught",
+    "cell_class_reduction_chunk_content": "silent",
+    "cell_class_unrelated_file_basic": "spurious",
+    "cell_class_unrelated_file_closure": "quiet",
+    "cell_class_unrelated_file_content": "spurious",
+    "cell_class_unused_param_basic": "spurious",
+    "cell_class_unused_param_closure": "spurious",
+    "cell_class_unused_param_content": "spurious",
+    "cell_dist_code_comment": "0.00e+00",
+    "cell_dist_config_declared": "6.17e-03",
+    "cell_dist_config_default": "2.13e-02",
+    "cell_dist_data_cell": "5.24e-04",
+    "cell_dist_data_row_order": "2.30e-02",
+    "cell_dist_env_batch_size": "2.50e-02",
+    "cell_dist_kernel_version": "1.32e-16",
+    "cell_dist_reduction_chunk": "1.02e-16",
+    "cell_dist_unrelated_file": "0.00e+00",
+    "cell_dist_unused_param": "0.00e+00",
+    "cell_field_data_content_hash_catches": 2,
+    "cell_field_data_content_hash_fires": 0,
+    "cell_field_declared_params_catches": 1,
+    "cell_field_declared_params_fires": 1,
+    "cell_field_effective_batch_size_catches": 1,
+    "cell_field_effective_batch_size_fires": 0,
+    "cell_field_effective_params_catches": 2,
+    "cell_field_effective_params_fires": 1,
+    "cell_field_runtime_catches": 3,
+    "cell_field_runtime_fires": 0,
+    "cell_prec_12_moved": 6,
+    "cell_prec_12_silent": 5,
+    "cell_prec_15_moved": 7,
+    "cell_prec_15_silent": 6,
+    "cell_prec_2_moved": 5,
+    "cell_prec_2_silent": 4,
+    "cell_prec_3_moved": 6,
+    "cell_prec_3_silent": 5,
+    "cell_prec_4_moved": 6,
+    "cell_prec_4_silent": 5,
+    "cell_prec_6_moved": 6,
+    "cell_prec_6_silent": 5,
+    "cell_prec_9_moved": 6,
+    "cell_prec_9_silent": 5,
+    "cells_identical_across_corpora": 4,
+    "classes": 11,
+    "classes_hidden_below_nine": 2,
+    "classes_that_move": 8,
+    "classes_that_move_nothing": 3,
+    "classes_visible_at_three": 6,
+    "classes_visible_by_bytes": 8,
+    "closure_catch_rate": 1.0,
+    "closure_catch_rate_low": 0.676,
+    "closure_caught": 8,
+    "closure_fields": 8,
+    "closure_silent": 0,
+    "closure_spurious": 1,
+    "coarsest_precision_note": 15,
+    "content_catch_rate": 0.375,
+    "content_caught": 3,
+    "content_silent": 5,
+    "corpora": 4,
+    "coverage_line_pct": 99.3,
+    "demo_seconds_about": 15,
+    "digits_swept": 7,
+    "distinct_models_hash_seed": 3,
+    "distinct_models_sorted": 1,
+    "distinct_orders": 3,
+    "features": 8,
+    "fields_that_catch_nothing": 3,
+    "hash_seed_coefficient_gap": "2.83e-06",
+    "hash_seed_loss_spread": "4.74e-09",
+    "hash_seeds": 3,
+    "largest_stand_in_distance": "1.32e-16",
+    "minimum_cover_size": 4,
+    "replications": 8,
+    "rows": 4000,
+    "smallest_real_distance": "5.24e-04",
+    "tests_total": 111,
+    "top_field_catches": 3,
+    "unseeded_distinct_models": 8,
+    "unseeded_record_identical": 1.0
+  },
+  "note": "every value here is produced by running the suite and the five experiments"
+}

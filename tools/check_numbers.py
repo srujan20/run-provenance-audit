@@ -5,8 +5,8 @@ Two checks, in both directions.
 The forward check: every metric in docs/metrics.json must appear in at least one
 checked document, using one of its anchor phrases with the value substituted in.
 Matching happens on phrases rather than on bare digits because a digit search
-passes while the sentence around it has gone stale: "960 requests" is found in a
-document that now says "960 tokens". Anchors are alternatives, so any one matching
+passes while the sentence around it has gone stale: "8 classes" is found in a
+document that now says "8 fields". Anchors are alternatives, so any one matching
 is enough, since the same figure reads differently in a table and in a
 paragraph.
 
@@ -16,7 +16,7 @@ blocks, inline code spans, HTML attributes and link targets are excluded, since
 an example invocation is allowed to contain a made up row count and flagging it
 would train the reader to ignore the section. Numbers that come from the policy
 file, and a short list of structural numbers such as the exit codes and the swept
-capacities, are allowed. The reverse check reports by default and fails only with --strict,
+precisions, are allowed. The reverse check reports by default and fails only with --strict,
 because a check that legitimately fails gets deleted or weakened within a week.
 
 Usage:
@@ -41,46 +41,41 @@ FENCE = re.compile(r"```.*?```", re.DOTALL)
 INLINE_CODE = re.compile(r"`[^`\n]*`")
 HTML_ATTRIBUTE = re.compile(r"""\w+="[^"]*\"""")
 LINK_TARGET = re.compile(r"\]\([^)]*\)")
-# An optional leading minus is part of the number. Without it a rank correlation
-# published as -0.2338 was scanned as the token 0.2338, which matched no metric,
-# and the reverse check reported the repository's own measurement as unexplained.
-NUMBER = re.compile(r"(?<![\w.])-?\d+(?:[.,]\d+)*(?![\w])")
+# A number is a sign, digits, and optionally an exponent, and all three parts have
+# to be in one token. Two versions of this pattern were wrong before this one. The
+# first had no leading minus, so a rank correlation published as -0.2338 was
+# scanned as 0.2338 and matched no metric. The second had no exponent, so a
+# magnitude published as 5.24e-04 was scanned as the two tokens 5 and 04, and the
+# reverse check reported the repository's own measurement as unexplained twice
+# over.
+NUMBER = re.compile(r"(?<![\w.])-?\d+(?:[.,]\d+)*(?:[eE][+-]?\d+)?(?![\w])")
 WHITESPACE = re.compile(r"\s+")
 
 # Structural numbers that are part of the design rather than measurements, each
 # with the reason it is not something the code re-measures.
 STRUCTURAL_NUMBERS = {
     "0": "a count of zero in prose",
-    "1": "a single item, an exit code, or one pass over the trie",
+    "1": "a single item, an exit code, or one line of a fix",
     "2": "an exit code, or a pair",
     "3": "an exit code",
-    "4": "an exit code, and the tenants sharing one prompt family",
-    "5": "the number of schemes, and the number of experiments",
-    "6": "an ADR count",
-    "10": "the smallest sample count in the accuracy sweep",
-    "28,504": "the prefill an earlier whole prompt cache reported, quoted in ADR-001",
-    "60000": "the cache capacity this repository shipped first, quoted as a rejected default",
-    "0.0013": "the correlation the first version of exp04 reported, quoted as a mistake",
-    "50": "a sample count in the accuracy sweep",
-    "1000": "the largest sample count in the accuracy sweep",
+    "4": "an exit code",
+    "5": "the number of experiments, and the number of decision records",
+    "8": "the inputs a run reads, and the classes that move the model",
     "06": "the exponent of a scientific notation tolerance, 1e-06",
     "09": "the exponent of a scientific notation tolerance, 1e-09",
-    "1e-06": "the tolerance at which a total counts as summing to the bill",
-    "1e-09": "the tolerance at which two shares count as equal",
-    "0.08": "a capacity fraction in the grid",
-    "0.25": "a capacity fraction in the grid, and the chance an arrival is first of four",
-    "0.6": "a capacity fraction in the grid",
-    "0.9": "a capacity fraction in the grid",
-    "2.0": "a capacity fraction in the grid",
-    "8": "a tenant count in the grid",
-    "12": "a tenant count in the grid, and the arrival orders per workload",
-    "30": "a tenant count in the grid",
-    "1,000": "a capacity in the sweep",
-    "2,000": "a capacity in the sweep",
-    "4,000": "a capacity in the sweep",
-    "12,000": "a capacity in the sweep",
-    "16,000": "a capacity in the sweep",
-    "32,000": "a capacity in the sweep",
+    "12": "the exponent of a scientific notation tolerance, 1e-12",
+    "1e-06": "a tolerance quoted in prose",
+    "1e-09": "a tolerance quoted in prose",
+    "1e-12": "a tolerance quoted in prose",
+    "16": "the largest artefact precision the policy allows",
+    "17": "the significant figures a float64 round trips at",
+    "6": "a swept precision, and a count of classes",
+    "15": "a swept precision",
+    "500": "a dataset size in the benchmark",
+    "1000": "a dataset size in the benchmark",
+    "2000": "a dataset size in the benchmark",
+    "76": "the audit to run ratio before the content hash was memoised",
+    "19": "the training runs an audit is worth by arithmetic",
     "4.5": "the contrast ratio the screenshot capture asserts",
     "001": "an ADR number",
     "002": "an ADR number",

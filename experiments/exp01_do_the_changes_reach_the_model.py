@@ -109,11 +109,14 @@ def main(argv: list[str] | None = None) -> int:
         "replications": settings.audit.replications,
         "classes_that_move_the_model": sum(1 for row in rows if row["moved_bytes"]["value"] == 1.0),
         "classes_that_move_nothing": sum(1 for row in rows if row["moved_bytes"]["value"] == 0.0),
+        # Medians, matching the per class column in the table, because a maximum
+        # over corpora and a median over corpora are different numbers and the
+        # documents quote one of them in two places.
         "largest_stand_in_distance": max(
-            row["relative_distance"]["max"] for row in rows if row["stand_in"]
+            row["relative_distance"]["median"] for row in rows if row["stand_in"]
         ),
         "smallest_real_distance": min(
-            row["relative_distance"]["max"]
+            row["relative_distance"]["median"]
             for row in rows
             if not row["stand_in"] and row["moved_bytes"]["value"] == 1.0
         ),

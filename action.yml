@@ -1,0 +1,134 @@
+name: "run provenance audit"
+description: "Measure what a training run actually depends on by changing one input at a time, and grade its run record against what moved the model"
+author: "Srujan Sadineni"
+branding:
+  icon: "git-branch"
+  color: "red"
+
+# Three exit codes reach the caller, and which one becomes a failed step is the
+# whole reason this file exists rather than a bare `run:` line.
+#
+# The defaults here are the opposite way round from the sibling repositories in
+# this portfolio, and the reason is worth stating.
+#
+# Exit 2 means the pipeline is nondeterministic: the same run under an identical
+# record produced more than one model. Somebody can fix that this afternoon by
+# seeding a generator, and until they do, nothing else the audit reports means
+# anything. So it fails the step by default.
+#
+# Exit 1 means the record has classes it is silent on. That is the state almost
+# every team is in on the day they adopt this, and the fix is a change to what
+# they log rather than something anybody can do in the pull request that first
+# went amber. So it defaults to a warning annotation.
+#
+# Exit 3 and 4 always fail, because they mean the audit did not run.
+
+inputs:
+  policy:
+    description: "Path to the policy file describing the run, the precision and the replications"
+    required: false
+    default: "configs/policy.yaml"
+  schema:
+    description: "Which record schema to grade: basic, content or closure"
+    required: false
+    default: "basic"
+  kinds:
+    description: "Space separated class names to perturb, or empty for all of them"
+    required: false
+    default: ""
+  nondeterministic:
+    description: "Draw the initial weights unseeded, which is what the third verdict is about"
+    required: false
+    default: "false"
+  html:
+    description: "Optional path for the self contained HTML report"
+    required: false
+    default: ""
+  json:
+    description: "Optional path for the machine readable summary"
+    required: false
+    default: ""
+  warn-only:
+    description: "Report the verdict and never fail the step"
+    required: false
+    default: "false"
+  silently-divergent-fails:
+    description: "Whether exit 1, a class moved the model and not the record, fails the step"
+    required: false
+    default: "false"
+  not-determinable-fails:
+    description: "Whether exit 2, the run is nondeterministic, fails the step"
+    required: false
+    default: "true"
+
+outputs:
+  verdict:
+    description: "provenance-complete, silently-divergent, or not-determinable"
+    value: ${{ steps.audit.outputs.verdict }}
+  exit-code:
+    description: "The audit's own exit code, whatever this action did about it"
+    value: ${{ steps.audit.outputs.exit-code }}
+
+runs:
+  using: composite
+  steps:
+    - name: Install the audit
+      shell: bash
+      # The lean install on purpose. This action needs neither the evidence
+      # tooling nor a tracker client, and a composite action that pulled a
+      # browser and a database driver into somebody else's workflow would be a
+      # good way never to be adopted.
+      run: python -m pip install --quiet "${{ github.action_path }}"
+
+    - name: Run the audit
+      id: audit
+      shell: bash
+      run: |
+        set +e
+        flags=""
+        if [ -n "${{ inputs.kinds }}" ]; then
+          flags="$flags --kinds ${{ inputs.kinds }}"
+        fi
+        if [ "${{ inputs.nondeterministic }}" = "true" ]; then
+          flags="$flags --nondeterministic"
+        fi
+        if [ -n "${{ inputs.html }}" ]; then
+          flags="$flags --html ${{ inputs.html }}"
+        fi
+        if [ -n "${{ inputs.json }}" ]; then
+          flags="$flags --json ${{ inputs.json }}"
+        fi
+        output=$(python -m runprov audit \
+          --policy "${{ inputs.policy }}" \
+          --schema "${{ inputs.schema }}" \
+          $flags 2>&1)
+        code=$?
+        set -e
+        echo "$output"
+        verdict=$(printf '%s\n' "$output" | sed -n 's/^verdict: //p' | head -1)
+        echo "verdict=${verdict}" >> "$GITHUB_OUTPUT"
+        echo "exit-code=${code}" >> "$GITHUB_OUTPUT"
+
+        {
+          echo "### Run provenance audit"
+          echo
+          echo "Verdict: \`${verdict}\`, exit code ${code}."
+          echo
+          echo '```'
+          printf '%s\n' "$output"
+          echo '```'
+        } >> "$GITHUB_STEP_SUMMARY"
+
+        if [ "${{ inputs.warn-only }}" = "true" ]; then
+          echo "warn-only is set, so this step passes whatever the audit said"
+          exit 0
+        fi
+        if [ "$code" = "1" ] && [ "${{ inputs.silently-divergent-fails }}" != "true" ]; then
+          echo "::warning::at least one class of change moved the model and left this record untouched, so two runs that produced different models carry the same provenance"
+          exit 0
+        fi
+        if [ "$code" = "2" ] && [ "${{ inputs.not-determinable-fails }}" != "true" ]; then
+          echo "::warning::the same run under an identical record produced more than one model, so nothing can be concluded about any class of change"
+          exit 0
+        fi
+        exit $code

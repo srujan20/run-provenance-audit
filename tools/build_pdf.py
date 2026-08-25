@@ -59,26 +59,27 @@ blockquote { margin: 6pt 0 6pt 10pt; padding-left: 8pt; border-left: 1pt solid #
 FOOTER = (
     '<div style="width:100%;font-size:8pt;font-family:Helvetica,Arial,sans-serif;'
     'padding:0 16mm;display:flex;justify-content:space-between;color:#000;">'
-    "<span>Srujan Sadineni  |  prefix-cost-attribution</span>"
+    "<span>Srujan Sadineni  |  run-provenance-audit</span>"
     '<span class="pageNumber"></span></div>'
 )
 HEADER = '<div style="font-size:0"></div>'
 
 COVER_ROWS = (
-    ("What a per request token bill collects, against the spend", "per_request_collects", " times"),
-    ("The same bill against a fair share of prefill", "per_request_vs_fair_prefill", " times"),
-    ("Worst single tenant on that bill", "worst_per_request_tenant_ratio", " times"),
-    ("What the cache aware bill moves a tenant by, median", "marginal_median_spread", ""),
-    ("Worst tenant, across arrival orders of the same requests", "marginal_worst_spread", ""),
-    ("Family replays where the first arriver paid the most", "first_arriver_marginal", " of 360"),
-    ("What chance alone would give", "first_arriver_chance", ""),
-    ("What the fair split collects, against the spend", "fair_collects", ""),
-    ("Tenants whose fair share moved between orderings", "stable_tenants", " of 120 stable"),
-    ("Grid cells where some scheme had all three properties", "grid_all_three", " of 24"),
-    ("Of those, cells where the cache recomputed", "grid_all_three_when_recomputing", ""),
-    ("What LRU spends over an optimal policy at the same capacity", "lru_excess_at_shipped", ""),
-    ("Exact allocation against a sampled one", "bench_sampled_ratio", " times faster"),
-    ("Error the smallest usable sample still carries", "bench_error_at_that_sample", ""),
+    ("Classes of change that move the model", "classes_that_move", " of 11"),
+    ("What the record everybody ships catches", "basic_caught", " of 8"),
+    ("What it is silent on", "basic_silent", ""),
+    ("What it fires on where nothing moved", "basic_spurious", ""),
+    ("What hashing the data adds", "content_caught", " of 8"),
+    ("What a record closing over the runtime catches", "closure_caught", " of 8"),
+    ("Catch rate, shipped record", "basic_catch_rate", ""),
+    ("Catch rate, closure record", "closure_catch_rate", ""),
+    ("Models from three PYTHONHASHSEED values", "distinct_models_hash_seed", ""),
+    ("After one line of fix", "distinct_models_sorted", ""),
+    ("Models from eight replays of an unseeded run", "unseeded_distinct_models", ""),
+    ("Its record, across those replays", "unseeded_record_identical", " identical"),
+    ("Classes visible only to a byte comparison", "classes_hidden_below_nine", ""),
+    ("Closure fields needed to catch everything", "minimum_cover_size", ""),
+    ("What the audit costs at the largest size", "bench_ratio_large", " training runs"),
     ("Tests, all of them measured", "tests_total", ""),
     ("Line coverage", "coverage_line_pct", " percent"),
 )
@@ -91,12 +92,12 @@ def cover_html() -> str:
         for label, key, suffix in COVER_ROWS
     )
     return f"""<div class="cover">
-<h1>prefix-cost-attribution</h1>
-<p class="subject">Defense guide. With a prefix cache, what a request costs depends
-on the sequence it arrived in. Three properties are worth wanting from a bill: it
-sums to what the server spent, it does not change with arrival order, and shared
-work is split fairly. No scheme has all three whenever the cache recomputes a
-prefix it had already computed. This is what that costs, measured.</p>
+<h1>run-provenance-audit</h1>
+<p class="subject">Defense guide. A run record is a record of inputs, and a
+training run reads more inputs than anybody logs. This tool changes one input at a
+time and looks at the model that comes out, so the set of things a run depends on
+is measured rather than declared. It returns exit 2 rather than a verdict when the
+same run under an identical record produces more than one model.</p>
 <table><tbody>{rows}</tbody></table>
 <p class="note">Every figure above is produced by code in the repository, re-measured
 by CI on every push, and checked against the prose of this document by

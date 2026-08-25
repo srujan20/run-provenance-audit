@@ -1,0 +1,96 @@
+{
+  "shots": [
+    {
+      "image": "docs/screenshots/audit-silently-divergent.png",
+      "report": ".cache/reports/basic.html",
+      "framed_by": [
+        null,
+        "What each record schema did with each class of change"
+      ],
+      "clip": {
+        "width": 926,
+        "height": 508
+      },
+      "caption": "The record almost everyone ships, audited: exit 1, and the replay it is trusted on top of",
+      "device_scale_factor": 2,
+      "badge": {
+        "colour": "rgb(92, 17, 17)",
+        "background": "rgb(251, 220, 220)",
+        "border": "rgb(92, 17, 17)",
+        "visible": true,
+        "text": "silently-divergent",
+        "contrast_ratio": 10.61
+      },
+      "bytes": 160031
+    },
+    {
+      "image": "docs/screenshots/audit-the-classes.png",
+      "report": ".cache/reports/basic.html",
+      "framed_by": [
+        "What each record schema did with each class of change",
+        "The column this report exists for"
+      ],
+      "clip": {
+        "width": 945,
+        "height": 553.640625
+      },
+      "caption": "Eleven classes of change, what each did to the model, and what each record noticed",
+      "device_scale_factor": 2,
+      "badge": {
+        "colour": "rgb(92, 17, 17)",
+        "background": "rgb(251, 220, 220)",
+        "border": "rgb(92, 17, 17)",
+        "visible": true,
+        "text": "silently-divergent",
+        "contrast_ratio": 10.61
+      },
+      "bytes": 289830
+    },
+    {
+      "image": "docs/screenshots/audit-the-counts.png",
+      "report": ".cache/reports/basic.html",
+      "framed_by": [
+        "The column this report exists for",
+        null
+      ],
+      "clip": {
+        "width": 927,
+        "height": 282.359375
+      },
+      "caption": "Silent first, caught second, which is the opposite of a dashboard's order",
+      "device_scale_factor": 2,
+      "badge": {
+        "colour": "rgb(92, 17, 17)",
+        "background": "rgb(251, 220, 220)",
+        "border": "rgb(92, 17, 17)",
+        "visible": true,
+        "text": "silently-divergent",
+        "contrast_ratio": 10.61
+      },
+      "bytes": 72485
+    },
+    {
+      "image": "docs/screenshots/audit-not-determinable.png",
+      "report": ".cache/reports/unseeded.html",
+      "framed_by": [
+        null,
+        "What each record schema did with each class of change"
+      ],
+      "clip": {
+        "width": 936,
+        "height": 508
+      },
+      "caption": "An unseeded initialisation: eight replays, eight models, one record. Exit 2, and no schema fixes it",
+      "device_scale_factor": 2,
+      "badge": {
+        "colour": "rgb(74, 55, 8)",
+        "background": "rgb(253, 240, 211)",
+        "border": "rgb(74, 55, 8)",
+        "visible": true,
+        "text": "not-determinable",
+        "contrast_ratio": 10.09
+      },
+      "bytes": 162195
+    }
+  ]
+}
