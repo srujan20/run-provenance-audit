@@ -267,12 +267,6 @@
     "cell_prec_12_silent": [
       "| {} |"
     ],
-    "cell_prec_15_moved": [
-      "| {} |"
-    ],
-    "cell_prec_15_silent": [
-      "| {} |"
-    ],
     "cell_prec_2_moved": [
       "| {} |"
     ],
@@ -391,9 +385,6 @@
     "hash_seeds": [
       "{} fresh interpreters"
     ],
-    "largest_stand_in_distance": [
-      "move them by {}"
-    ],
     "minimum_cover_size": [
       "{} of them are enough"
     ],
@@ -405,6 +396,9 @@
     ],
     "smallest_real_distance": [
       "moves the weights by {}"
+    ],
+    "stand_in_band": [
+      "move them by a distance {}"
     ],
     "tests_total": [
       "{} tests"
@@ -496,16 +490,16 @@
     "cell_class_unused_param_basic": "spurious",
     "cell_class_unused_param_closure": "spurious",
     "cell_class_unused_param_content": "spurious",
-    "cell_dist_code_comment": "0.00e+00",
+    "cell_dist_code_comment": "none",
     "cell_dist_config_declared": "6.17e-03",
     "cell_dist_config_default": "2.13e-02",
     "cell_dist_data_cell": "5.24e-04",
     "cell_dist_data_row_order": "2.30e-02",
     "cell_dist_env_batch_size": "2.50e-02",
-    "cell_dist_kernel_version": "1.32e-16",
-    "cell_dist_reduction_chunk": "1.02e-16",
-    "cell_dist_unrelated_file": "0.00e+00",
-    "cell_dist_unused_param": "0.00e+00",
+    "cell_dist_kernel_version": "below 1e-15",
+    "cell_dist_reduction_chunk": "below 1e-15",
+    "cell_dist_unrelated_file": "none",
+    "cell_dist_unused_param": "none",
     "cell_field_data_content_hash_catches": 2,
     "cell_field_data_content_hash_fires": 0,
     "cell_field_declared_params_catches": 1,
@@ -518,8 +512,6 @@
     "cell_field_runtime_fires": 0,
     "cell_prec_12_moved": 6,
     "cell_prec_12_silent": 5,
-    "cell_prec_15_moved": 7,
-    "cell_prec_15_silent": 6,
     "cell_prec_2_moved": 5,
     "cell_prec_2_silent": 4,
     "cell_prec_3_moved": 6,
@@ -543,14 +535,14 @@
     "closure_fields": 8,
     "closure_silent": 0,
     "closure_spurious": 1,
-    "coarsest_precision_note": 15,
+    "coarsest_precision_note": 12,
     "content_catch_rate": 0.375,
     "content_caught": 3,
     "content_silent": 5,
     "corpora": 4,
     "coverage_line_pct": 99.3,
     "demo_seconds_about": 15,
-    "digits_swept": 7,
+    "digits_swept": 6,
     "distinct_models_hash_seed": 3,
     "distinct_models_sorted": 1,
     "distinct_orders": 3,
@@ -559,11 +551,11 @@
     "hash_seed_coefficient_gap": "2.83e-06",
     "hash_seed_loss_spread": "4.74e-09",
     "hash_seeds": 3,
-    "largest_stand_in_distance": "1.32e-16",
     "minimum_cover_size": 4,
     "replications": 8,
     "rows": 4000,
     "smallest_real_distance": "5.24e-04",
+    "stand_in_band": "below 1e-15",
     "tests_total": 111,
     "top_field_catches": 3,
     "unseeded_distinct_models": 8,

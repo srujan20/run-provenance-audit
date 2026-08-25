@@ -10,6 +10,14 @@ comparison and therefore exact. And how far it moved, as the relative Euclidean
 distance between the weight vectors, which is what separates a change a consumer
 would notice from one that lives in the last bits.
 
+The distance is published as a band rather than as a bare number, and the reason
+is a reproducibility failure in this experiment itself. A last bit distance is a
+property of a particular summation order on a particular build of numpy on a
+particular architecture, so quoting 1.07e-16 in a document and re-measuring it on
+another machine is a receipts check that fails for an honest reason. Above a
+threshold the value is quoted to two significant figures, which is stable; at or
+below it the band says so and nothing more, which is the whole claim anyway.
+
 That second number is the one worth reading. Two of the classes here are stand
 ins for a thread count and a library bump, and their whole character is that they
 move the model by about one part in ten to the fifteenth: real, exact, and far
@@ -36,6 +44,19 @@ from runprov.perturb import PERTURBATIONS, unseeded
 from runprov.training import train
 
 NAME = "exp01-do-the-changes-reach-the-model"
+
+# Below this, a distance is a last bit quantity and its exact value is a property
+# of one machine. Above it, the value is stable and worth quoting.
+LAST_BIT_THRESHOLD = 1e-15
+
+
+def band(value: float) -> str:
+    """A distance as a claim that survives being re-measured somewhere else."""
+    if value == 0.0:
+        return "none"
+    if value <= LAST_BIT_THRESHOLD:
+        return f"below {LAST_BIT_THRESHOLD:.0e}"
+    return f"{value:.2e}"
 
 
 def relative_distance(first, second) -> float:
@@ -96,6 +117,7 @@ def main(argv: list[str] | None = None) -> int:
                 "moved_bytes": rate_dict(moved_bytes[item.kind], args.seeds),
                 "moved_rounded": rate_dict(moved_rounded[item.kind], args.seeds),
                 "relative_distance": summary(distances[item.kind]),
+                "band": band(summary(distances[item.kind])["median"]),
             }
         )
 
@@ -112,9 +134,8 @@ def main(argv: list[str] | None = None) -> int:
         # Medians, matching the per class column in the table, because a maximum
         # over corpora and a median over corpora are different numbers and the
         # documents quote one of them in two places.
-        "largest_stand_in_distance": max(
-            row["relative_distance"]["median"] for row in rows if row["stand_in"]
-        ),
+        "last_bit_threshold": LAST_BIT_THRESHOLD,
+        "stand_in_band": sorted({row["band"] for row in rows if row["stand_in"]}),
         "smallest_real_distance": min(
             row["relative_distance"]["median"]
             for row in rows
@@ -128,8 +149,7 @@ def main(argv: list[str] | None = None) -> int:
     for row in rows:
         print(
             f"  {row['kind']:<18}{row['moved_bytes']['value']:>14.4f}"
-            f"{row['moved_rounded']['value']:>14.4f}"
-            f"{row['relative_distance']['median']:>20.3e}"
+            f"{row['moved_rounded']['value']:>14.4f}{row['band']:>20}"
         )
     print()
     print(

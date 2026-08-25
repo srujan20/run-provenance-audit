@@ -48,8 +48,7 @@
     4,
     6,
     9,
-    12,
-    15
+    12
   ],
   "rows": [
     {
@@ -253,41 +252,6 @@
         "hash_seed"
       ],
       "significant_digits": 12,
-      "verdict_basic": "silently-divergent"
-    },
-    {
-      "cells": {
-        "basic": {
-          "caught": 1,
-          "quiet": 1,
-          "silent": 6,
-          "spurious": 3
-        },
-        "closure": {
-          "caught": 7,
-          "quiet": 2,
-          "silent": 0,
-          "spurious": 2
-        },
-        "content": {
-          "caught": 3,
-          "quiet": 1,
-          "silent": 4,
-          "spurious": 3
-        }
-      },
-      "claim": "rounded",
-      "classes_that_moved": 7,
-      "moved": [
-        "data_cell",
-        "data_row_order",
-        "config_declared",
-        "config_default",
-        "env_batch_size",
-        "hash_seed",
-        "kernel_version"
-      ],
-      "significant_digits": 15,
       "verdict_basic": "silently-divergent"
     }
   ],

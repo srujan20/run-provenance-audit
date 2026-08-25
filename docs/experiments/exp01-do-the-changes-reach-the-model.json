@@ -1,6 +1,7 @@
 {
   "classes": [
     {
+      "band": "5.24e-04",
       "description": "one cell of the training data changed under the same path",
       "kind": "data_cell",
       "moved_bytes": {
@@ -22,16 +23,17 @@
         "value": 1.0
       },
       "relative_distance": {
-        "max": 0.0008502074761571974,
-        "mean": 0.0005186691059412282,
-        "median": 0.000523977493973021,
-        "min": 0.00017669861168090643,
+        "max": 0.0008502309983296591,
+        "mean": 0.0005186783409907908,
+        "median": 0.0005239796768164353,
+        "min": 0.00017669941326962493,
         "n": 5,
-        "p95": 0.0008148212671458886
+        "p95": 0.0008148437491591571
       },
       "stand_in": false
     },
     {
+      "band": "2.30e-02",
       "description": "the same rows delivered in a different order",
       "kind": "data_row_order",
       "moved_bytes": {
@@ -53,16 +55,17 @@
         "value": 1.0
       },
       "relative_distance": {
-        "max": 0.02793891229538874,
-        "mean": 0.022382787881816052,
-        "median": 0.023039863580942985,
-        "min": 0.01677679500942009,
+        "max": 0.027938821854091755,
+        "mean": 0.022382691099507628,
+        "median": 0.023039770957385162,
+        "min": 0.016776730927483347,
         "n": 5,
-        "p95": 0.02765196668469256
+        "p95": 0.027651865995948478
       },
       "stand_in": false
     },
     {
+      "band": "6.17e-03",
       "description": "the caller passed a different learning rate",
       "kind": "config_declared",
       "moved_bytes": {
@@ -84,16 +87,17 @@
         "value": 1.0
       },
       "relative_distance": {
-        "max": 0.006268740274514309,
-        "mean": 0.005493749647588693,
-        "median": 0.006166545672307768,
-        "min": 0.0035362330797307187,
+        "max": 0.006267800025958705,
+        "mean": 0.0054928908549853345,
+        "median": 0.006165041327675032,
+        "min": 0.003535272801176336,
         "n": 5,
-        "p95": 0.0062585218226227386
+        "p95": 0.006257556880683325
       },
       "stand_in": false
     },
     {
+      "band": "2.13e-02",
       "description": "a default in the code changed, and the caller passed nothing",
       "kind": "config_default",
       "moved_bytes": {
@@ -115,16 +119,17 @@
         "value": 1.0
       },
       "relative_distance": {
-        "max": 0.02506137452465698,
-        "mean": 0.021310820462298756,
-        "median": 0.021306443672493073,
-        "min": 0.01522727880958925,
+        "max": 0.025060258778298122,
+        "mean": 0.02131022892140707,
+        "median": 0.021305309406519524,
+        "min": 0.015226587569786634,
         "n": 5,
-        "p95": 0.024841629987292974
+        "p95": 0.024840849934647725
       },
       "stand_in": false
     },
     {
+      "band": "2.50e-02",
       "description": "the training image set an environment variable",
       "kind": "env_batch_size",
       "moved_bytes": {
@@ -146,16 +151,17 @@
         "value": 1.0
       },
       "relative_distance": {
-        "max": 0.025773017882716853,
-        "mean": 0.02133012700874707,
-        "median": 0.024989985942264675,
-        "min": 0.014873015932464751,
+        "max": 0.025770723540157775,
+        "mean": 0.021329070686819235,
+        "median": 0.024988850128458244,
+        "min": 0.014873302243584175,
         "n": 5,
-        "p95": 0.025644330407890766
+        "p95": 0.02564216165461664
       },
       "stand_in": false
     },
     {
+      "band": "below 1e-15",
       "description": "a different reduction order, standing in for a thread count",
       "kind": "reduction_chunk",
       "moved_bytes": {
@@ -177,16 +183,17 @@
         "value": 0.0
       },
       "relative_distance": {
-        "max": 1.3307718360158686e-16,
-        "mean": 1.0763864718066488e-16,
-        "median": 1.0199035276105109e-16,
-        "min": 7.774982782939978e-17,
+        "max": 2.0996316466425038e-16,
+        "mean": 1.3012988086960176e-16,
+        "median": 1.0717830524553179e-16,
+        "min": 3.197929396302218e-17,
         "n": 5,
-        "p95": 1.3153737774266297e-16
+        "p95": 2.0801291499659076e-16
       },
       "stand_in": true
     },
     {
+      "band": "below 1e-15",
       "description": "a different kernel, standing in for a library minor bump",
       "kind": "kernel_version",
       "moved_bytes": {
@@ -208,16 +215,17 @@
         "value": 0.0
       },
       "relative_distance": {
-        "max": 1.4486731560099574e-16,
-        "mean": 1.2415009387222353e-16,
-        "median": 1.316689792391235e-16,
-        "min": 9.784029125094898e-17,
+        "max": 1.8692297939450224e-16,
+        "mean": 1.2029908424711366e-16,
+        "median": 1.0858015667334826e-16,
+        "min": 6.135032314929629e-17,
         "n": 5,
-        "p95": 1.4384904415027972e-16
+        "p95": 1.7939800920628176e-16
       },
       "stand_in": true
     },
     {
+      "band": "none",
       "description": "a comment added to a module the run imports",
       "kind": "code_comment",
       "moved_bytes": {
@@ -249,6 +257,7 @@
       "stand_in": false
     },
     {
+      "band": "none",
       "description": "a file the run never imports was edited",
       "kind": "unrelated_file",
       "moved_bytes": {
@@ -280,6 +289,7 @@
       "stand_in": false
     },
     {
+      "band": "none",
       "description": "a parameter that is logged and read by nothing was changed",
       "kind": "unused_param",
       "moved_bytes": {
@@ -313,7 +323,7 @@
   ],
   "classes_that_move_nothing": 3,
   "classes_that_move_the_model": 7,
-  "largest_stand_in_distance": 1.316689792391235e-16,
+  "last_bit_threshold": 1e-15,
   "replay_distinct_models": {
     "max": 1.0,
     "mean": 1.0,
@@ -326,7 +336,10 @@
   "rows_per_corpus": 4000,
   "seeds": 5,
   "significant_digits": 9,
-  "smallest_real_distance": 0.000523977493973021,
+  "smallest_real_distance": 0.0005239796768164353,
+  "stand_in_band": [
+    "below 1e-15"
+  ],
   "unseeded_distinct_models": {
     "max": 8.0,
     "mean": 8.0,

@@ -78,7 +78,7 @@ ANCHORS: dict[str, list[str]] = {
     "unseeded_distinct_models": ["produced {} different models"],
     "unseeded_record_identical": ["record identical {} of the time"],
     "smallest_real_distance": ["moves the weights by {}"],
-    "largest_stand_in_distance": ["move them by {}"],
+    "stand_in_band": ["move them by a distance {}"],
     "hash_seeds": ["{} fresh interpreters"],
     "distinct_orders": ["{} different column orders"],
     "distinct_models_hash_seed": ["{} different models"],
@@ -220,6 +220,18 @@ def ms(value: float) -> float:
     return round(value, 1) if value >= 1.0 else round(value, 3)
 
 
+def _one(values: list[str]) -> str:
+    """The single value a list is supposed to contain, or a refusal."""
+    unique = sorted(set(values))
+    if len(unique) != 1:
+        raise SystemExit(
+            f"expected one value and got {unique}. The stand in classes are meant to "
+            "land in the same magnitude band, and a document that quoted one of two "
+            "would be quoting whichever came first"
+        )
+    return unique[0]
+
+
 def scientific(value: float, digits: int = 2) -> str:
     """A magnitude rendered the way prose quotes it, as a string.
 
@@ -274,7 +286,12 @@ def build_metrics(*, skip_tests: bool, skip_experiments: bool) -> dict[str, obje
         "unseeded_distinct_models": int(exp01["unseeded_distinct_models"]["min"]),
         "unseeded_record_identical": four(exp02["unseeded_record_identical"]["value"]),
         "smallest_real_distance": scientific(exp01["smallest_real_distance"]),
-        "largest_stand_in_distance": scientific(exp01["largest_stand_in_distance"]),
+        # A band rather than a value. A last bit distance is a property of one
+        # summation order on one build of numpy on one architecture, so quoting
+        # it exactly is a receipts check that fails on another machine for an
+        # honest reason. Both stand in classes land in the same band, and this
+        # asserts that they do rather than picking one of them.
+        "stand_in_band": _one(exp01["stand_in_band"]),
         "hash_seeds": len(exp03["hash_seeds"]),
         "distinct_orders": exp03["distinct_orders_as_written"],
         "distinct_models_hash_seed": exp03["distinct_models_as_written"],
@@ -312,7 +329,7 @@ def build_metrics(*, skip_tests: bool, skip_experiments: bool) -> dict[str, obje
         for schema, cell in cells.items():
             metrics[f"cell_class_{kind}_{schema}"] = cell
     for row in exp01["classes"]:
-        metrics[f"cell_dist_{row['kind']}"] = scientific(row["relative_distance"]["median"])
+        metrics[f"cell_dist_{row['kind']}"] = row["band"]
     for row in exp04["rows"]:
         key = row["significant_digits"]
         metrics[f"cell_prec_{key}_moved"] = row["classes_that_moved"]

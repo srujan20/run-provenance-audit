@@ -128,7 +128,7 @@ The left column is what a run record contains. The right column is what a run re
 
 This is the section I would most want reviewed, because two of these were things I had already written down and one was a defect in the comparison the whole repository is built on.
 
-**Rejected: comparing models at nine significant figures.** It is the sensible default, it is roughly what a float32 export preserves, and it hid two of the eight classes. A change in reduction order and a change in the sigmoid kernel each move the model by about one part in ten to the sixteenth, which is below the ninth figure and above zero, so the audit called them harmless. Sweeping the comparison across **7 precisions** is what settled it:
+**Rejected: comparing models at nine significant figures.** It is the sensible default, it is roughly what a float32 export preserves, and it hid two of the eight classes. A change in reduction order and a change in the sigmoid kernel each move the model by about one part in ten to the sixteenth, which is below the ninth figure and above zero, so the audit called them harmless. Sweeping the comparison across **6 precisions** is what settled it:
 
 | comparison | classes that moved the model | silent under the shipped record |
 | --- | --- | --- |
@@ -138,10 +138,9 @@ This is the section I would most want reviewed, because two of these were things
 | 6 figures | 6 | 5 |
 | 9 figures | 6 | 5 |
 | 12 figures | 6 | 5 |
-| 15 figures | 7 | 6 |
 | bytes | 8 | 7 |
 
-**8 classes are visible** to the byte comparison, only **6 are visible at three** significant figures, and the nine figure comparison **hides 2 of them**. No rounded precision **up to 15 significant figures** sees every class. So the shipped comparison is by bytes and the report prints which question it answered, and ADR-002 is the record of it. Reproduce with `python experiments/exp04_the_precision_the_claim_is_made_at.py`.
+**8 classes are visible** to the byte comparison, only **6 are visible at three** significant figures, and the nine figure comparison **hides 2 of them**. No rounded precision **up to 12 significant figures** sees every class, and the sweep stops there rather than at fifteen because at fifteen a one part in ten to the sixteenth difference sits on the edge of visibility and the row flips between machines. So the shipped comparison is by bytes and the report prints which question it answered, and ADR-002 is the record of it. Reproduce with `python experiments/exp04_the_precision_the_claim_is_made_at.py`.
 
 **Rejected: listing an unseeded initialisation as a class of change.** It was the twelfth row of the table and it was wrong. As a perturbation it asks whether the record noticed the change, and there is no change to notice: nothing about the inputs moved. What it actually asks is whether two runs with identical records can produce different models, and that is the replay instrument's question. Moving it out of the class list is what made the third verdict mean something, and it is why the runtime fingerprint deliberately does not carry a determinism flag: carrying one would have made the audit report that a better record catches an unseeded draw.
 
@@ -198,13 +197,13 @@ A class that moves the model by half a percent and a class that moves it by one 
 | config_declared | 6.17e-03 |
 | config_default | 2.13e-02 |
 | env_batch_size | 2.50e-02 |
-| reduction_chunk | 1.02e-16 |
-| kernel_version | 1.32e-16 |
-| code_comment | 0.00e+00 |
-| unrelated_file | 0.00e+00 |
-| unused_param | 0.00e+00 |
+| reduction_chunk | below 1e-15 |
+| kernel_version | below 1e-15 |
+| code_comment | none |
+| unrelated_file | none |
+| unused_param | none |
 
-The smallest of the real classes **moves the weights by 5.24e-04**; the two stand ins **move them by 1.32e-16**, which is about one unit in the last place. Both are exact and only one of them is a difference anybody downstream could see, which is why the two rows are marked as stand ins in every table and in the report itself. Reproduce with `python experiments/exp01_do_the_changes_reach_the_model.py`.
+The smallest of the real classes **moves the weights by 5.24e-04**; the two stand ins **move them by a distance below 1e-15**, which is about one unit in the last place. The stand in rows are a band rather than a number on purpose, and the reason is a reproducibility failure in this experiment itself: a last bit distance is a property of one summation order on one build of numpy on one architecture, so quoting it exactly is a receipts check that fails on another machine for an honest reason. Both are exact and only one of them is a difference anybody downstream could see, which is why the two rows are marked as stand ins in every table and in the report itself. Reproduce with `python experiments/exp01_do_the_changes_reach_the_model.py`.
 
 ### Which field of the record is actually doing the work
 

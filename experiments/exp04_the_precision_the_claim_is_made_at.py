@@ -31,7 +31,12 @@ from runprov.inputs import build_inputs
 from runprov.provenance import SCHEMAS
 
 NAME = "exp04-the-precision-the-claim-is-made-at"
-DIGITS = (2, 3, 4, 6, 9, 12, 15)
+# Stops at twelve on purpose. At fifteen significant figures a difference of one
+# part in ten to the sixteenth sits right on the edge of visibility, so whether a
+# stand in class appears in that row is decided by the last bit of one
+# accumulation and the row flips between machines. A sweep whose top row is a coin
+# toss is a worse argument than one that stops where the answer is stable.
+DIGITS = (2, 3, 4, 6, 9, 12)
 
 
 def main(argv: list[str] | None = None) -> int:

@@ -39,9 +39,9 @@ that gets repeated without its qualifier.
 ## Consequences
 
 The choice is measured rather than argued. Sweeping the comparison across
-**7 precisions** shows **8 classes are visible** to the byte comparison, only
+**6 precisions** shows **8 classes are visible** to the byte comparison, only
 **6 are visible at three** significant figures, and the nine figure comparison
-**hides 2 of them**. No rounded precision **up to 15 significant figures** sees
+**hides 2 of them**. No rounded precision **up to 12 significant figures** sees
 every class, so the byte comparison is the only one that does.
 
 That gives the shipped default a reason rather than a preference, and it gives a

@@ -68,7 +68,7 @@ distinguishes those.
 without running anything. It would be cheap and it would be a set of things the
 code *can* read, not of things that reach the artefact. Half the value here is in
 the distinction between a class that moves the model by **5.24e-04** and one that
-moves it by **1.32e-16**, and no static analysis has an opinion about that.
+moves it by **a distance below 1e-15**, and no static analysis has an opinion about that.
 
 **Ask the user to declare the dependency set.** Which is what a run record
 already is, and the reason the tool exists.

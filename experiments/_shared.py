@@ -15,11 +15,41 @@ from __future__ import annotations
 
 import dataclasses
 import json
+import os
 import sys
 from pathlib import Path
 
 REPO = Path(__file__).resolve().parents[1]
 DOCS = REPO / "docs" / "experiments"
+
+# Pin the hash seed by starting a new interpreter, before anything else is
+# imported, if this process was not given one.
+#
+# This is here because the experiments were not reproducible, for exactly the
+# reason the repository exists to find. The training code selects columns by
+# iterating a frozenset, so the column order is a function of PYTHONHASHSEED,
+# which is random per interpreter unless it is set. The verdicts and the four
+# cells never moved, because those are booleans about whether a digest changed.
+# The magnitudes did: the relative distance a reduction order change produces is
+# a last bit quantity, and a different column order gives different last bits. So
+# `make verify` from a clean clone regenerated docs/experiments/*.json with
+# different numbers in it, and the receipts check failed on the repository's own
+# measurements.
+#
+# The fix is a control rather than a workaround. exp03 measures what the seed
+# does, deliberately, in child interpreters at three stated seeds. Every other
+# experiment wants one seed held fixed so that the thing it varies is the only
+# thing varying, and pinning it here is how that happens whether a script is run
+# by `make experiments` or directly by a reader following the README.
+#
+# It has to be a fresh interpreter, because the seed is read once at startup and
+# cannot be changed from inside a running process. That is ADR-005 in miniature,
+# applied to this repository's own measurements.
+PINNED_HASH_SEED = "0"
+if os.environ.get("PYTHONHASHSEED") != PINNED_HASH_SEED:
+    os.environ["PYTHONHASHSEED"] = PINNED_HASH_SEED
+    os.execv(sys.executable, [sys.executable, str(Path(sys.argv[0]).resolve()), *sys.argv[1:]])
+
 sys.path.insert(0, str(REPO / "src"))
 
 from runprov.config import load_policy  # noqa: E402

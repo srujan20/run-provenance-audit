@@ -31,7 +31,7 @@ Then the part that makes it a design decision rather than an observation. Some o
 
 ### The changes really do reach the weights
 
-Before grading any record, each class is applied and the distance between the two models is measured. The smallest of the real classes **moves the weights by 5.24e-04**; the two stand ins for a thread count and a library bump **move them by 1.32e-16**, which is about one unit in the last place.
+Before grading any record, each class is applied and the distance between the two models is measured. The smallest of the real classes **moves the weights by 5.24e-04**; the two stand ins for a thread count and a library bump **move them by a distance below 1e-15**, which is about one unit in the last place and is published as a band because the exact value is a property of one machine.
 
 **If pushed on "so two of your classes are noise":** they are, and that is the finding rather than a weakness. A thread count change is real, it is exact, it is invisible to anything downstream, and it will still make two model files disagree on a checksum. Both facts are in the table and the rows are marked as stand ins in the report itself.
 
@@ -49,7 +49,7 @@ The training code selects columns by iterating a `frozenset` of feature names, w
 
 ### The precision of the comparison decides what is visible
 
-Sweeping across **7 precisions**: **8 classes are visible** to a byte comparison, **6 are visible at three** significant figures, and nine figures **hides 2 of them**. No rounded precision **up to 15 significant figures** sees every class.
+Sweeping across **6 precisions**: **8 classes are visible** to a byte comparison, **6 are visible at three** significant figures, and nine figures **hides 2 of them**. No rounded precision **up to 12 significant figures** sees every class.
 
 **If pushed on "then your byte comparison is too strict":** it is the right strictness for the claim it makes, which is that two runs produced the same file. A team whose consumers read three decimals can set the claim to `rounded` and get a smaller silent count honestly, because the report prints which question it answered. What is not available is saying "reproducible" while measuring the loose one.
 
